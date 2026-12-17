@@ -1,0 +1,22 @@
+# Default deterministic M08 Testbed A Layer B splicing coordination & Step 3/3A truncation config.
+# Incorporates Safeguards M8-S1 (`SpanTruncationModel`) and M8-S5 (`s_cal = 100`, `n_bootstrap = 99`).
+
+[testbed]
+seed = 20261122
+s_eval = 20
+s_cal = 100
+n_bootstrap = 99
+depths = [100, 300]
+truncation_means_nt = [1000000.0, 2000.0, 1000.0, 500.0]
+intervening_exonic_nts = [563, 1518]
+phase1_n_train_genes = 48
+phase1_n_val_genes = 12
+kappa = 1.0
+lam_prior = 1.0
+lam_marg = 5.5556
+lam_j = 5.5556
+
+[paths]
+output_dir = "results/m8/testbed_a"
+coordination_tsv = "reports/m8-testbed-a-coordination.tsv"
+truncation_tsv = "reports/m8-testbed-a-truncation.tsv"

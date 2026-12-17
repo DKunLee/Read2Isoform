@@ -1,0 +1,144 @@
+# Default deterministic M09 real GSE245324 Layer B cohort config (D036, CEO Q1 full 9-sample cohort, M9-D6).
+# Locks all 9 GSE245324 ONT runs (3 replicates x Days 0, 3, 5 = 58,992,252 reads):
+# reuses retained `data/real/m6/SRR26381926/` untouched and fetches 8 remaining runs sequentially
+# from the us-east-1 AWS S3 full Normalized `.sra` mirror (`60,100,569,751` bytes = `55.97 GiB`;
+# verified against `m2-sra-locator.json` with exact `sra_bytes` + `sra_md5` checks and spot-ordered
+# `fasterq-dump -e 1` extraction without `--origfmt` per `M9-D6`), retaining compact 200-gene panel
+# BAMs (`M9-D5`) while enforcing `M9-S4` 164-dev-gene blindness and `M9-D4` `split_seed` hygiene.
+
+[prepare]
+threads = 8
+http_ranges = 8
+source_format = "sra"
+retain_panel_bam_200_genes = true
+delete_sra_after_align = true
+delete_fastq_after_align = true
+delete_full_bam_after_slice = true
+tx_fasta = "data/gse245324/ref/transcripts.fa"
+
+[analysis]
+split_seed = 0
+alpha_unk = 1e-3
+lam_marg = 5.5556
+lam_j = 5.5556
+lam_prior = 1.0
+n_bootstrap = 2000
+
+[paths]
+gene_set_path = "reports/m6-gene-set.tsv"
+tx2gene_path = "data/gse245324/ref/tx2gene.tsv"
+gff_path = "data/gse245324/GSE245324_ONT_annotation.gff.gz"
+shortlist_path = "reports/m2-shortlist.tsv"
+cohort_npz = "results/m7/layer_a_cohort.npz"
+oof_predictions_npz = "results/m9/lean_ablation/oof_predictions.npz"
+work_dir = "data/real/m9"
+output_dir = "results/m9/layer_b"
+case_study_tsv = "reports/m9-layer-b-hnrnpd-actn4.tsv"
+panel_tsv = "reports/m9-layer-b-panel.tsv"
+
+[[samples]]
+sample_id = "SRR26381931"
+day = 0.0
+replicate = 1
+expected_reads = 8457775
+sra_bytes = 8901984333
+sra_md5 = "0e63f4fc893241d78605d092c6c91cfa"
+sra_url = "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR26381931/SRR26381931"
+fastq_bytes = 10045151806
+fastq_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR263/031/SRR26381931/SRR26381931_1.fastq.gz"
+local_retained = false
+
+[[samples]]
+sample_id = "SRR26381930"
+day = 0.0
+replicate = 2
+expected_reads = 4403110
+sra_bytes = 4724078810
+sra_md5 = "df1d0f89ad4557a4edc1717a0a9da277"
+sra_url = "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR26381930/SRR26381930"
+fastq_bytes = 5321170424
+fastq_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR263/030/SRR26381930/SRR26381930_1.fastq.gz"
+local_retained = false
+
+[[samples]]
+sample_id = "SRR26381929"
+day = 0.0
+replicate = 3
+expected_reads = 6624070
+sra_bytes = 8207500386
+sra_md5 = "4302b906568ff728031766db38ce6851"
+sra_url = "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR26381929/SRR26381929"
+fastq_bytes = 9264008978
+fastq_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR263/029/SRR26381929/SRR26381929_1.fastq.gz"
+local_retained = false
+
+[[samples]]
+sample_id = "SRR26381928"
+day = 3.0
+replicate = 1
+expected_reads = 9132348
+sra_bytes = 9363284877
+sra_md5 = "ac4201a2fc0a3ea1fa46708df1427f70"
+sra_url = "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR26381928/SRR26381928"
+fastq_bytes = 10518703223
+fastq_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR263/028/SRR26381928/SRR26381928_1.fastq.gz"
+local_retained = false
+
+[[samples]]
+sample_id = "SRR26381927"
+day = 3.0
+replicate = 2
+expected_reads = 7554048
+sra_bytes = 9860721874
+sra_md5 = "eaf6c3157d52fc572585f6ddaaeb76e3"
+sra_url = "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR26381927/SRR26381927"
+fastq_bytes = 11127304773
+fastq_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR263/027/SRR26381927/SRR26381927_1.fastq.gz"
+local_retained = false
+
+[[samples]]
+sample_id = "SRR26381926"
+day = 3.0
+replicate = 3
+expected_reads = 7546623
+sra_bytes = 10279572383
+sra_md5 = "2e6604d9e6150e87f07f62cb17c4edb3"
+fastq_bytes = 11628430996
+local_retained = true
+existing_dir = "data/real/m6/SRR26381926"
+
+[[samples]]
+sample_id = "SRR26381925"
+day = 5.0
+replicate = 1
+expected_reads = 4698996
+sra_bytes = 5391149549
+sra_md5 = "f476214122409822b5defaa47f409d27"
+sra_url = "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR26381925/SRR26381925"
+fastq_bytes = 6102168750
+fastq_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR263/025/SRR26381925/SRR26381925_1.fastq.gz"
+local_retained = false
+
+[[samples]]
+sample_id = "SRR26381924"
+day = 5.0
+replicate = 2
+expected_reads = 5260413
+sra_bytes = 5788947262
+sra_md5 = "138f84986f07698bc3cc80e7630d0ab9"
+sra_url = "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR26381924/SRR26381924"
+fastq_bytes = 6502599680
+fastq_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR263/024/SRR26381924/SRR26381924_1.fastq.gz"
+local_retained = false
+
+[[samples]]
+sample_id = "SRR26381923"
+day = 5.0
+replicate = 3
+expected_reads = 5314869
+sra_bytes = 7862902660
+sra_md5 = "8e6fb2e1874d3551e22f8575c0418653"
+sra_url = "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR26381923/SRR26381923"
+fastq_bytes = 8860548615
+fastq_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR263/023/SRR26381923/SRR26381923_1.fastq.gz"
+local_retained = false

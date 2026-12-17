@@ -1,0 +1,65 @@
+# Default deterministic M08 Layer A 5-fold CV (Gates G2, G3, G4) and Simulations S1-S3 config.
+# `[model]` matches `read2iso.forecast.model.SeqCoordODEConfig` defaults 1-to-1.
+# `[baseline]` matches `read2iso.forecast.baselines.BaselineFitConfig` defaults 1-to-1.
+# `[simulations]` and `[paths]` define canonical local inputs and outputs (D037, M8-S2..M8-S4).
+
+[model]
+variant = "full"
+dynamics_mode = "finite_kappa"
+tier0a_dim = 14
+tier0b_iso_dim = 16
+gene_context_dim = 4
+embed_dim = 16
+hidden_dim = 24
+cell_hidden_dim = 16
+h_max = 6.0
+j_max = 6.0
+kappa_min = 0.1
+kappa_max = 5.0
+alpha_cell_align = 1.0
+beta_cell_path = 0.01
+lr = 0.003
+weight_decay = 0.001
+site_weight_decay = 0.01
+max_epochs = 200
+patience = 25
+batch_genes = 256
+vocab_dropout_prob = 0.20
+rtol = 1e-6
+atol = 1e-8
+seed = 20261122
+
+[baseline]
+n_folds = 5
+seed = 20261118
+b0_boundary_pseudocount = 0.5
+embed_dim = 16
+hidden_dim = 24
+lr = 0.003
+weight_decay = 0.001
+max_epochs = 250
+patience = 30
+batch_genes = 256
+n_bootstrap = 2000
+changing_tv_min = 0.10
+changing_rep_mult = 2.0
+direction_delta_min = 0.10
+boundary_pi_tol = 1e-6
+
+[simulations]
+seed = 20261122
+s1_n_genes = 160
+s2_n_genes = 120
+s3_max_genes = 400
+
+[paths]
+cohort_npz = "results/m7/layer_a_cohort.npz"
+counts_csv_path = "data/gse245324/GSE245324_ONT_raw_counts.csv.gz"
+tx2gene_path = "data/gse245324/ref/tx2gene.tsv"
+gff_path = "data/gse245324/GSE245324_ONT_annotation.gff.gz"
+classification_path = "data/gse245324/GSE245324_ONT_isoform_classification.txt.gz"
+fasta_path = "data/gse245324/ref/genome.fa"
+fai_path = "data/gse245324/ref/genome.fa.fai"
+output_dir = "results/m8/layer_a_cv"
+cv_tsv = "reports/m8-layer-a-cv.tsv"
+simulations_tsv = "reports/m8-simulations-s1-s3.tsv"

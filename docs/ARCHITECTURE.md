@@ -1,18 +1,24 @@
-# Architecture (`read2iso` / `read2iso-Cell`)
+# Architecture (`SeqCoordODE` & `read2iso-Cell`)
 
-This document summarizes the modular architecture of `Read2Isoform`. For the complete scientific narrative, empirical benchmarks, and interactive figures, see the written report at https://dkunlee.github.io/read2iso-report/.
+This document summarizes the modular architecture of `Read2Isoform`: the core read-space foundation and primary **`SeqCoordODE`** trajectory/coordination model (`src/read2iso/*.py` and `src/read2iso/forecast/`), followed by the **`read2iso-Cell`** five-stage causal virtual-cell extension (`src/read2iso/stage1r/` through `src/read2iso/stage5/`). For the complete scientific narrative, empirical benchmarks, and interactive figures, see https://dkunlee.github.io/read2iso-report/.
 
-## 1. Core Foundation (`src/read2iso/*.py` & `forecast/`)
+## 1. Core Model: Read-Space Foundation & `SeqCoordODE` (`src/read2iso/*.py`, `forecast/`)
 
-The top-level `src/read2iso/` modules establish the canonical read-level representation and mathematical invariants shared across all downstream stages:
+The top-level `src/read2iso/` modules establish the canonical read-level representation, mathematical invariants, and primary **`SeqCoordODE`** forecasting architecture:
 
 - **`likelihoods.py`**: Canonical sparse per-read compatibility matrix $a_{srk} = p(r \mid k)$ stored as float64 CSR (`ReadLikelihoods`), supporting both $K$-isoform and $(K+1)$-column `UNK` formulations without equivalence-class collapsing.
 - **`observation.py`**: Streaming `minimap2` BAM parser implementing `Oarfish`-compatible Stage-1 alignment scoring, training-only Stage-2 logistic coverage modeling (`CoverageModel`), count-scaled `UNK` pooling ($a_{r,\text{UNK}}$), Protocol Mode P1 fallback, and deterministic `SHA-256(qname)` read-level splitting.
 - **`tokenizer.py`**: Two-level hybrid `SplicingTokenizer` mapping isoform proportions into centered binary splicing-site coordinates $(\tilde{h}_m, J_{m,m'})$ with full-rank active-pair masks $\mathcal{P}_g$ and exact $2\times 2$ dyadic adapters ($\tilde{L}\tilde{L}^{-1} = I_3$), falling back seamlessly to `isoform_level` + `UNK` representation.
-- **`em.py`, `joint.py`, `temporal.py`, `twostage.py`, `restarts.py`, `benchmark.py`, `simulate.py`, `trajectories.py`, `switches.py`, `readsim.py`, `baseline.py`**: KKT-verified per-sample EM, scale-free float64 L-BFGS joint optimization, synthetic read/likelihood simulators, and `benchmark.source_hash()` integrity locking.
-- **`forecast/`**: Part II cross-chromosome sequence-conditioned forecaster (`MotifScannerEncoder`, `CellStateNODE`, contractive `SeqCoordODE`, `SpanTruncationModel`, and the `GSE245323` 5-day crosswalk loader `fiveday.py` reused by Stage 4B).
+- **`em.py`, `joint.py`, `temporal.py`, `twostage.py`, `restarts.py`, `benchmark.py`, `simulate.py`, `trajectories.py`, `switches.py`, `readsim.py`, `baseline.py`**: KKT-verified per-sample EM, scale-free float64 L-BFGS joint optimization (`replicate_sharing`, `spline`, `gp`), synthetic read/likelihood simulators, and `benchmark.source_hash()` integrity locking.
+- **`forecast/model.py`, `cellstate.py`, `features.py`, `baselines.py`, `layerb.py`, `fiveday.py`, `evaluate.py`**: The primary **`SeqCoordODE`** model and evaluation stack:
+  - `MotifScannerEncoder` & sequence/annotation feature builders (`tier0a`, `tier0b_lean`, full).
+  - `CellStateNODE`: low-dimensional continuous-time global cell-state latent ODE driving developmental dynamics.
+  - `SeqCoordODE`: contractive, isoform-label-swap-equivariant continuous-time ODE over hybrid $(\tilde{h}, J)$ / isoform + `UNK` coordinates (`torchdiffeq` adaptive solvers with tight-solver stability verification).
+  - `SeqDirectSpline` (`B2`), persistence (`B0`/`B1`), feature ablations (`A1`/`A2`), `SpanTruncationModel` (`testbed A`), `Layer B` read-space `2×2` coupling analysis (`layerb.py`), and the 5-day `GSE245323` RSEM crosswalk loader (`fiveday.py`, also reused by Stage 4B).
 
-## 2. Five-Stage `read2iso-Cell` Pipeline (`stage1r/` → `stage5/`)
+## 2. Extended Work: Five-Stage `read2iso-Cell` Pipeline (`stage1r/` → `stage5/`)
+
+Built directly on top of the frozen `read2iso` core, `read2iso-Cell` extends isoform dynamics into causal perturbation prediction, structural proteoform rewiring, 30-day closed-loop kinetics, and prospective therapeutic screening:
 
 ### Stage 1R — Platform-Invariant Read-Space Engine (`src/read2iso/stage1r/`)
 - **`bench.py`, `ingest.py`, `store.py`**: Leak-free `IsoPerturbBench` accession/split registry synchronized across held-out chromosomes (`chr8, chr9, chr18`) and reporting genes, plus compact `.npz` shard storage.
@@ -38,6 +44,6 @@ The top-level `src/read2iso/` modules establish the canonical read-level represe
 
 ## 3. Verification & Evaluation Discipline
 
-- **Split Hygiene**: Held-out chromosomes `chr8`, `chr9`, `chr18` and locked reporting genes are excluded across all training, calibration, and feature-fitting pipelines.
+- **Split Hygiene**: Held-out chromosomes `chr8`, `chr9`, `chr18` and locked `M02` reporting genes are excluded across all `SeqCoordODE` and `read2iso-Cell` training, calibration, and feature-fitting pipelines.
 - **Single-Touch Gate Receipts**: Final test evaluations write SHA-256-sealed JSON receipts (`reports/m*-receipt.json`, `reports/m*-report.json`) that refuse silent overwrites.
 - **Formal & Automated Checks**: Every stage includes typed `.pyi` public interface stubs, blind contract tests under `test/`, and (for Stage 5B) machine-checked Lean 4 proofs under `proofs/`.

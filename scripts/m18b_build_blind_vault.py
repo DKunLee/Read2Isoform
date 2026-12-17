@@ -190,7 +190,7 @@ def _dev_clinical_cohort_records() -> list[dict[str, Any]]:
     return [
         _cohort(
             "CD19", "30104252", "PMC6189457", "10.1128/mcb.00383-18",
-            "live_cell_FACS_FMC63_and_VSVg_plus_RT_PCR", (20, 120, "FMC63_exon2_Ig"),
+            "FACS_live_cell_FMC63_and_VSVg_plus_RT_PCR", (20, 120, "FMC63_exon2_Ig"),
             (
                 _iso("CD19-FL", "canonical", ep_ret=1, sol_decoy=0),
                 _iso("CD19-deltaEx2", "epitope_loss_er_retained", ep_ret=0, sol_decoy=0, er_risk=0.85, ret_ep=0.05),
@@ -200,7 +200,7 @@ def _dev_clinical_cohort_records() -> list[dict[str, Any]]:
         ),
         _cohort(
             "CD22", "35015683", "PMC9780083", "10.1158/2643-3230.bcd-21-0087",
-            "live_cell_FACS_SHCL1_RFB4_plus_HA22_CART_killing", (240, 420, "HA22_exon5_6_Ig"),
+            "FACS_live_cell_SHCL1_RFB4_plus_HA22_CART_killing", (240, 420, "HA22_exon5_6_Ig"),
             (
                 _iso("CD22-FL", "canonical", ep_ret=1, sol_decoy=0),
                 _iso("CD22-deltaEx5-6", "epitope_skip_surface", ep_ret=0, sol_decoy=0, ret_ep=0.0),
@@ -209,7 +209,7 @@ def _dev_clinical_cohort_records() -> list[dict[str, Any]]:
         ),
         _cohort(
             "CD33", "31208978", "PMC6712934", "10.1128/mcb.00568-18",
-            "live_cell_FACS_WM53_IgV_and_RT_qPCR", (18, 145, "WM53_exon2_IgV"),
+            "FACS_live_cell_WM53_IgV_and_RT_qPCR", (18, 145, "WM53_exon2_IgV"),
             (
                 _iso("CD33M-FL", "canonical", ep_ret=1, sol_decoy=0),
                 _iso("CD33m-deltaEx2", "epitope_igv_skip", ep_ret=0, sol_decoy=0, er_risk=0.65, ret_ep=0.0),

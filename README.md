@@ -1,14 +1,42 @@
-# Read2Isoform (`read2iso-Cell`)
+# Read2Isoform (`SeqCoordODE` & `read2iso-Cell`)
 
-**From sequencing reads to causal, biophysically grounded RNA isoform dynamics and therapeutic design.**
+**From sequencing reads to isoform-level splicing coordination, continuous-time trajectory forecasting (`SeqCoordODE`), and extended differentiable virtual-cell modeling (`read2iso-Cell`).**
 
 > **Written Research Report & Interactive Figures:** https://dkunlee.github.io/read2iso-report/
 
-`Read2Isoform` (`read2iso` / `read2iso-Cell`) is a 5-stage differentiable computational biology framework that connects raw long-read and short-read RNA alignments all the way through causal perturbation modeling, structural isoform-rewired interactomes, 30-day closed-loop kinetic simulation, and prospective therapeutic screening (steric-blocking ASOs and CAR-T membrane-isoform targets).
+`Read2Isoform` (`read2iso`) is anchored by **`SeqCoordODE`**, a contractive, sequence-conditioned neural ODE for continuous-time RNA isoform trajectory forecasting and read-space splicing coordination built directly on per-read compatibility likelihoods (`ReadLikelihoods`), `Oarfish`-compatible observation modeling, and a hybrid `(h̃, J)` + `UNK` splicing tokenizer. Building on that frozen foundation, the repository also includes the completed **`read2iso-Cell`** extension (`Stages 1R → 5B`), which extends the framework from platform-invariant long/short-read calibration to causal `cis × trans` perturbation modeling, structural isoform-rewired interactomes, 30-day closed-loop kinetics, and prospective therapeutic screening.
 
 ---
 
-## Architecture Overview (`Stage 1R → Stage 5`)
+## Core Model: `SeqCoordODE` (`src/read2iso/*.py`, `src/read2iso/forecast/`)
+
+`SeqCoordODE` models isoform-proportion dynamics directly from read-level likelihoods and sequence/annotation features without collapsing read ambiguity into fixed point estimates:
+
+```mermaid
+flowchart LR
+    R["Raw Long/Short Reads<br/>ReadLikelihoods (a_srk)<br/>& Oarfish-Compatible Obs."]
+    T["Hybrid SplicingTokenizer<br/>Site (h̃, J) + Isoform + UNK<br/>Exact 2×2 Dyadic Adapter"]
+    F["MotifScannerEncoder<br/>& CellStateNODE<br/>(Sequence + Global State)"]
+    ODE["SeqCoordODE<br/>Contractive Neural ODE<br/>(Swap-Equivariant Flow)"]
+    OUT["Forecasted π(t) & UNK(t)<br/>Layer A / 5-Day / Layer B<br/>Read-Space 2×2 Coordination"]
+
+    R --> T --> F --> ODE --> OUT
+```
+
+### Verified Headline Results (`M10` One-Shot Confirmation)
+
+| Component | Scope | Verified Outcome |
+| :--- | :--- | :--- |
+| **Part I: Read-Space Replicate Sharing** | `25` untouched synthetic datasets (`data/test/m5/`) | **`H1` / `H4` Supported, `H2` Comparable**: `replicate_sharing` cuts Gene AE vs. per-sample EM by **`-0.0481`** (`[-0.0502, -0.0459]`) with `<= 1.67%` harm rate and **`+0.0213`** higher switch recall; deterministic `benchmark.source_hash()` (`2ad00cd6...`). |
+| **Part II-A: `SeqCoordODE` Out-of-Chromosome Confirmation (`Layer A`)** | `325` untouched genes (`chr8, 9, 18` + `M02 reporting`; `438,922` Day-3/5 ONT reads, `GSE245324`) | **`G1` / `G3` / `G4` PASS; `G2` FAIL**: Locked `SeqCoordODE_tier0b_lean` closes **`31.39%`** LL gap (`86.90%` direction accuracy), beating persistence `B0`/`B1` (`0.0%`/`3.02%`), feature-free `A1` (`16.74%`), and shuffled `A2` (`27.03%`), with exact `0.0` label-swap error, `2.33e-7` tight-solver drift, `S3` hidden-isoform recovery `r = 0.9062`, and `82.07%` `SQANTI3` `Artifact` `UNK` decomposition — while honestly trailing simpler direct spline `B2` (`32.11%`). |
+| **Part II-B: 5-Day Time-Series Confirmation (`GSE245323`)** | `273` untouched mapped genes (`10.95M` expected counts, Days `1, 2, 3, 5`) | `SeqCoordODE_tier0b_lean` closes **`9.62%`** on held-out Day 2 and **`14.66%`** across 4 horizons (strictly beating `B1`), while direct `B2-4day` (`17.08%`) outperforms finite-$\kappa$ ODE on bulk 5-day RSEM time series. |
+| **Part II-C: `Layer B` Read Space & `2×2` Coordination** | `36` confirmation panel genes + untouched *HNRNPH3* (`ENSG00000096746.17`) | `stage2_p2` matches `Oarfish stage2` at `r = 0.99953` (median `|Δ| = 0.00159`); physical bridging reads (`5,215 / 8,598 = 60.65%`) identify strong positive `2×2` splicing coupling in *HNRNPH3* ($\hat{J} = +0.5234$, `+31.30` nats over independence, `ker G = 0`). |
+
+---
+
+## Extended Work: `read2iso-Cell` (`Stages 1R → 5B`)
+
+Motivated by `SeqCoordODE`'s read-space domain-shift and bulk-regularization findings, **`read2iso-Cell`** extends the frozen `read2iso` core into a 5-stage causal, biophysically grounded virtual-cell pipeline:
 
 ```mermaid
 flowchart LR
@@ -26,7 +54,6 @@ flowchart LR
 
 | Stage | Package | Core Capability | Headline Verified Result |
 | :--- | :--- | :--- | :--- |
-| **Core & Part II** | `src/read2iso/*.py`, `forecast/` | Sparse `ReadLikelihoods` (`a_srk`), `Oarfish`-compatible `observation.py`, hybrid `(h̃, J)` + `UNK` `SplicingTokenizer`, and contractive `SeqCoordODE` | Deterministic `benchmark.source_hash()` (`2ad00cd6...`); `G1/G3/G4 PASS`; `82.07%` `Artifact` `UNK` decomposition |
 | **Stage 1R** | `src/read2iso/stage1r/` | Hierarchical Empirical-Bayes capture calibration (`capture_v2.py`), collapse-proof regularized EM, `Mode B` cryptic-exon expansion, `IsoMatch`, `κ_design`/`ker G` identifiability tagging, and `IsoPerturbBench` manifest | `6/6` zero-shot OOD `Schubert` reps `< 0.020` MAE (`0.0123–0.0139`, `r = 0.969–0.975`); `0` EM collapses across `23,813` gene-samples; `100%` honest `ker G` flagging |
 | **Stage 2** | `src/read2iso/stage2/` | `IsoGemma-CisTrans v2`: open-weight `CellGemma E4B` (`Apache-2.0`) LoRA + `Flashzoi` (`MIT`) FiLM trunk + `SignedDualKernelRetriever` + swap-equivariant `{P_B, P_pair, P_perp}` decoder | `4/4` `val` sub-gates PASS (`+5.75%` REC); `+8.38%` REC on `HepG2 Unseen_p`; beats `Zo1` & `Perturbed Mean` on Systema `Pearson Δ_pert` in `3/3` test regimes; `3.05e-16` swap error |
 | **Stage 3** | `src/read2iso/stage3/` | `Iso2Struct-PPI`: deterministic ORF/EJC-NMD + `UniProt`/`InterPro`/`AFDB`/`HPA`/`Boltz-2` isoform-rewired `STRING v12` (`exp+db ≥ 0.7`) PPI graph + `Zo1IsoOperator` + PAVA reliability head | `95.60%` EJC-NMD accuracy (`0.8815` F1); `99.35%` IDR safety on `1,987` UniProt entries; `+5.07 pp` (`CI > 0`) MS proteoform concordance over RNA-only on `Xu et al. 2026` |
@@ -58,7 +85,7 @@ conda env create -f environment.yml
 conda activate read2iso
 ```
 
-For GPU LoRA training in Stage 2 (`google/cellgemma-e4b`, `johahi/flashzoi-replicate-0`), install optional GPU dependencies:
+For GPU LoRA training in the Stage 2 `read2iso-Cell` extension (`google/cellgemma-e4b`, `johahi/flashzoi-replicate-0`), install optional GPU dependencies:
 
 ```bash
 pip install -e ".[gpu]"
@@ -75,7 +102,7 @@ ruff check .
 pytest
 ```
 
-> Note: Tests that inspect raw `GSE245324` annotation files automatically skip when `data/` is absent; all unit, invariant, mathematical-contract, and synthetic end-to-end tests execute without external downloads.
+> Note: Tests that inspect raw `GSE245324` annotation files automatically skip when `data/` is absent; all unit, invariant, mathematical-contract, and synthetic end-to-end tests for both `SeqCoordODE` and `read2iso-Cell` execute without external downloads.
 
 ---
 
@@ -83,13 +110,14 @@ pytest
 
 ```text
 Read2Isoform/
-├── src/read2iso/          # Core library (14 frozen root modules + forecast/ + stage1r/..stage5/)
+├── src/read2iso/          # Core read-space library (14 frozen root modules) + SeqCoordODE (forecast/)
+│                          # + extended read2iso-Cell pipeline (stage1r/..stage5/)
 ├── proofs/                # Formal Lean 4 + Mathlib4 proofs (m18b_stage5b_topology.lean)
-├── scripts/               # Stage 1R–5B data-build, training, and gate-evaluation CLIs
-├── configs/               # Reproducible TOML configurations for Stages 1R–5B
-├── reports/               # Benchmark manifests, single-touch SHA-256 gate receipts, TSVs, and figures
-├── test/                  # Automated pytest suite across core and Stages 1R–5B
-├── docs/                  # Clean architecture overview and dataset reproduction guide
+├── scripts/               # SeqCoordODE (m7–m9) and read2iso-Cell (m11–m18b) CLIs
+├── configs/               # Reproducible TOML configs for SeqCoordODE (m7–m9) & read2iso-Cell (m11–m18b)
+├── reports/               # M10 confirmation reports, figures, benchmark manifests, and SHA-256 gate receipts
+├── test/                  # Automated pytest suite across core, SeqCoordODE, and Stages 1R–5B
+├── docs/                  # Architecture overview and dataset reproduction guide
 ├── pyproject.toml         # Package metadata, pytest, and ruff settings
 ├── environment.yml        # Pinned Conda/Bioconda environment
 ├── THIRD_PARTY_NOTICES.md # Upstream model and public-database license attributions
@@ -108,12 +136,12 @@ Large raw sequencing datasets (`data/`) and trained model checkpoints (`results/
 
 ## Citation
 
-If you use this codebase, please cite via [CITATION.cff](CITATION.cff) or:
+If you use `SeqCoordODE` or the `read2iso-Cell` extension in your research, please cite via [CITATION.cff](CITATION.cff) or:
 
 ```bibtex
 @software{lee2026read2isoform,
   author  = {Lee, Dongkun},
-  title   = {Read2Isoform: From Sequencing Reads to Causal Isoform Dynamics},
+  title   = {Read2Isoform: SeqCoordODE and read2iso-Cell for Isoform Splicing Dynamics},
   year    = {2026},
   url     = {https://github.com/DKunLee/Read2Isoform},
   note    = {Written report: https://dkunlee.github.io/read2iso-report/}

@@ -1,6 +1,6 @@
 # Third-Party Models, Tools, and Data Sources
 
-`Read2Isoform` (`read2iso` / `read2iso-Cell`) is released under the Apache License 2.0.
+`Read2Isoform` (`SeqCoordODE` and the `read2iso-Cell` extension) is released under the Apache License 2.0.
 When reproducing experiments or downloading external datasets/models, users must comply
 with the respective upstream licenses and terms of use listed below.
 

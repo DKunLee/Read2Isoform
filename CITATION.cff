@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use Read2Isoform / read2iso-Cell in your research, please cite it as below."
-title: "Read2Isoform: From Sequencing Reads to Causal Isoform Dynamics"
+message: "If you use Read2Isoform (SeqCoordODE or the read2iso-Cell extension) in your research, please cite it as below."
+title: "Read2Isoform: SeqCoordODE and read2iso-Cell for Isoform Splicing Dynamics"
 authors:
   - family-names: Lee
     given-names: Dongkun
@@ -10,11 +10,12 @@ license: Apache-2.0
 repository-code: "https://github.com/DKunLee/Read2Isoform"
 url: "https://dkunlee.github.io/read2iso-report/"
 keywords:
+  - SeqCoordODE
   - RNA splicing
   - isoform quantification
   - long-read sequencing
+  - neural ODE
   - causal perturbation modeling
   - virtual cell
-  - neural ODE
   - antisense oligonucleotides
   - CAR-T immunotherapy

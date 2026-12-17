@@ -1,0 +1,29 @@
+# Default deterministic M07 non-ODE baseline ladder configuration (B0-B2, Gate G1).
+# `[fit]` matches `read2iso.forecast.baselines.BaselineFitConfig` defaults 1-to-1.
+# `[paths]` specifies canonical local input and output artifact paths (D037, Safeguard S4).
+
+[fit]
+n_folds = 5
+seed = 20261118
+b0_boundary_pseudocount = 0.5
+embed_dim = 16
+hidden_dim = 24
+lr = 0.003
+weight_decay = 0.001
+max_epochs = 250
+patience = 30
+batch_genes = 256
+n_bootstrap = 2000
+changing_tv_min = 0.10
+changing_rep_mult = 2.0
+direction_delta_min = 0.10
+boundary_pi_tol = 1e-6
+
+[paths]
+cohort_npz = "results/m7/layer_a_cohort.npz"
+gff_path = "data/gse245324/GSE245324_ONT_annotation.gff.gz"
+classification_path = "data/gse245324/GSE245324_ONT_isoform_classification.txt.gz"
+fasta_path = "data/gse245324/ref/genome.fa"
+fai_path = "data/gse245324/ref/genome.fa.fai"
+output_dir = "results/m7/cv_baselines"
+summary_tsv = "reports/m7-baselines-cv.tsv"
