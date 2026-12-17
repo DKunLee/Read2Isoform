@@ -1,0 +1,95 @@
+# Configuration for M17 Stage 4-B: Stiff-Safe ETD2RK 0-720 h Closed-Loop Self-Rewiring
+# Virtual Cell Rollout, Cross-Fit Signed K_iso Feedback, Longitudinal Trajectories,
+# Mean-Preserving Single-Cell Population Decoding & Single-Touch Gate G-S4
+# (`M17-T4`, `D037`/`D038`/`D045`/`D047`/`D048`).
+
+[governance]
+allow_training_on_eval_only_outputs = false
+eval_only_blocked_models = ["alphagenome", "alphagenome_atlas", "alphagenome_2", "alphafold3"]
+expected_benchmark_source_hash = "2ad00cd62c8846cc6cb91d603f8ab515bbb8d527f7d6793e197795b64a75dd36"
+include_nuisance_at_eval = false
+schubert_zero_shot_only = true
+forbid_gse245324_local = true
+
+[paths]
+m146_config_path = "configs/m146_stage2d.toml"
+refined_cellgemma_cache_path = "data/m146_stage2d/caches/cellgemma_stage2d_refined_trans_embeddings.npz"
+flashzoi_cache_path = "data/m145_stage2c/caches/flashzoi_cis_embeddings.npz"
+stage3_bundle_path = "data/m15_stage3/stage3_bundle.json"
+kinetics_bundle_json = "data/m16_stage4a/kinetics_bundle.json"
+primary_checkpoint_path = "data/m146_stage2d/training/checkpoints/m146_isogemma_v2_full_best.pt"
+corpus_dir = "data/m146_stage2d/corpus"
+gencode_gtf_gz = "data/m12_ingest/refs/gencode.v44.annotation.gtf.gz"
+m2_shortlist_tsv = "reports/m2-shortlist.tsv"
+xu2026_v47_zip = "data/m12_ingest/processed/xu2026/V47.zip"
+xu2026_expr_member = "V47/final_expression.parquet"
+gse245323_raw_tar = "data/gse245323/GSE245323_RAW.tar"
+schubert_compact_dir = "data/m12_ingest/compact_npz"
+longcell_jurkat_ctrl_tsv = "data/m12_ingest/processed/longcell/extracted/Jurkat_iso_sig_long.tsv"
+longcell_jurkat_stim_tsv = "data/m12_ingest/processed/longcell/extracted/Jurkat_stim_iso_sig_long.tsv"
+crispore_demux_summary_json = "data/m12_ingest/processed/crispore/crispore_demux_summary.json"
+
+[outputs]
+val_report_path = "reports/m17-gate-gs4-val-preflight.json"
+test_report_path = "reports/m17-gate-gs4-report.json"
+
+[stiff_ode]
+n_genes = 10
+k_iso = 4
+horizon_hours = 720.0
+dt_base_hours = 0.25
+dt_event_hours = 0.05
+event_window_hours = 12.0
+taylor_threshold = 1e-6
+seed = 42
+
+[amplitude]
+ref_context = "HepG2"
+hidden_dim = 32
+epochs = 40
+lr = 2.0e-3
+weight_decay = 0.05
+prior_lambda = 0.02
+gamma_min = 0.05
+gamma_max = 1.25
+seed = 42
+
+[signed_feedback]
+ref_context = "HepG2"
+n_cv_folds = 3
+tau_rbp = 5.0
+tau_gene = 5.0
+tau_kiso = 1.0
+l2_reg = 10.0
+d2_wiener_alpha_grid = [0.0, 0.5, 1.0, 2.0, 4.0]
+n_bootstrap = 1000
+shuffle_seed = 1337
+seed = 42
+
+[trajectory]
+l2_reg = 1e-2
+max_beta0 = 1.0
+min_log_gamma = -7.0
+max_log_gamma = 0.0
+min_stage_reads = 5.0
+max_gse245323_genes = 250
+max_schubert_genes = 250
+seed = 42
+
+[population]
+min_cells = 20
+clip_log_factor = 5.0
+min_dispersion = 1e-4
+ridge_cov = 1e-3
+seed = 42
+
+[gate_gs4]
+max_stiff_rel_l2 = 1e-3
+max_swap_err = 1e-12
+max_pop_mean_err = 1e-12
+min_val_jsd_gain_vs_zero_fb = 0.0
+min_val_jsd_gain_vs_sign_shuffled = 0.0
+min_val_systema_gain_vs_sign_shuffled = 0.0
+min_transport_jsd_gain_vs_zero_fb = 0.0
+min_transport_systema_gain_vs_sign_shuffled = 0.0
+min_xu_mae_gain_vs_eq3 = 0.0

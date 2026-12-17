@@ -1,0 +1,15 @@
+{
+  "checkpoint_path": "/Users/dklee/read2iso/data/m18b_blind_vault/sealed_vault",
+  "checkpoint_sha256": "62ec3706ff866e854119befb871d1450e5e3752cd665ab91c54254b4744b8a79",
+  "confirmation_locked_touched": false,
+  "evaluated_utc": "2026-12-15T00:17:41Z",
+  "manifest_sha256": "51a8d0a5ce9d229d27bd4d23c9786486022c4caa3520f5ece9e2e8c4f5b321b5",
+  "receipt_sha256": "caaf4f74c9db1543746e3ce71d4ff9f705a0b02f4eb7b65f972bbbc915a1a5eb",
+  "schema_version": 1,
+  "test_gene_count": 25,
+  "test_sample_ids": [
+    "GSE204845_MDS02B",
+    "GSE204845_MDS03",
+    "STRATUM_B_12_CLINICAL_TARGETS"
+  ]
+}

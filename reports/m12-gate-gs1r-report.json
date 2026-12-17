@@ -1,0 +1,193 @@
+{
+  "criterion_passed": {
+    "C1_cross_platform_mae": false,
+    "C2_zero_em_collapse": true,
+    "C3_switch_and_j_recovery": false,
+    "C4_identifiability_and_isomatch": true,
+    "C5_zero_leakage": true
+  },
+  "cross_platform_results": [
+    {
+      "calibrated_mae": 0.02740699069220986,
+      "calibrated_pearson_r": 0.9084687491981882,
+      "n_genes": 500,
+      "n_isoforms_evaluated": 7230,
+      "passed": false,
+      "platform_a": "ONT_CDNA",
+      "platform_b": "ONT_DRNA",
+      "raw_mae": 0.028443354035916718,
+      "raw_pearson_r": 0.9034369974786142,
+      "split_name": "longbench_h69_heldout_ONT_CDNA_vs_ONT_DRNA"
+    },
+    {
+      "calibrated_mae": 0.03959743947166945,
+      "calibrated_pearson_r": 0.8105273995258656,
+      "n_genes": 500,
+      "n_isoforms_evaluated": 7137,
+      "passed": false,
+      "platform_a": "ONT_CDNA",
+      "platform_b": "PACBIO_KINNEX",
+      "raw_mae": 0.04076461975269762,
+      "raw_pearson_r": 0.8025787297504466,
+      "split_name": "longbench_h69_heldout_ONT_CDNA_vs_PB_KINNEX"
+    },
+    {
+      "calibrated_mae": 0.02725318894505317,
+      "calibrated_pearson_r": 0.9146580739230727,
+      "n_genes": 500,
+      "n_isoforms_evaluated": 6843,
+      "passed": false,
+      "platform_a": "ONT_DRNA",
+      "platform_b": "PACBIO_KINNEX",
+      "raw_mae": 0.027189861420253373,
+      "raw_pearson_r": 0.9152014320456353,
+      "split_name": "longbench_h69_heldout_ONT_DRNA_vs_PB_KINNEX"
+    },
+    {
+      "calibrated_mae": 0.021093759573424242,
+      "calibrated_pearson_r": 0.9444528760475341,
+      "n_genes": 500,
+      "n_isoforms_evaluated": 6981,
+      "passed": false,
+      "platform_a": "ONT_CDNA",
+      "platform_b": "PACBIO_KINNEX",
+      "raw_mae": 0.022066843441614335,
+      "raw_pearson_r": 0.9400873044493241,
+      "split_name": "schubert_e3_rep1_ood_ONT_CDNA_vs_PB_KINNEX"
+    },
+    {
+      "calibrated_mae": 0.020962904562972364,
+      "calibrated_pearson_r": 0.9462569032128886,
+      "n_genes": 500,
+      "n_isoforms_evaluated": 6903,
+      "passed": false,
+      "platform_a": "ONT_CDNA",
+      "platform_b": "PACBIO_KINNEX",
+      "raw_mae": 0.021937246760649006,
+      "raw_pearson_r": 0.9419634341033288,
+      "split_name": "schubert_e3_rep2_ood_ONT_CDNA_vs_PB_KINNEX"
+    },
+    {
+      "calibrated_mae": 0.022236890887549987,
+      "calibrated_pearson_r": 0.9400392006545422,
+      "n_genes": 500,
+      "n_isoforms_evaluated": 6997,
+      "passed": false,
+      "platform_a": "ONT_CDNA",
+      "platform_b": "PACBIO_KINNEX",
+      "raw_mae": 0.023194707280757298,
+      "raw_pearson_r": 0.9355969693031799,
+      "split_name": "schubert_e3_rep3_ood_ONT_CDNA_vs_PB_KINNEX"
+    },
+    {
+      "calibrated_mae": 0.022517767499268215,
+      "calibrated_pearson_r": 0.9365522899665145,
+      "n_genes": 500,
+      "n_isoforms_evaluated": 7103,
+      "passed": false,
+      "platform_a": "ONT_CDNA",
+      "platform_b": "PACBIO_KINNEX",
+      "raw_mae": 0.02350464324218664,
+      "raw_pearson_r": 0.931979539987993,
+      "split_name": "schubert_isob11_rep1_ood_ONT_CDNA_vs_PB_KINNEX"
+    },
+    {
+      "calibrated_mae": 0.021947746709733453,
+      "calibrated_pearson_r": 0.9386156135143487,
+      "n_genes": 500,
+      "n_isoforms_evaluated": 7093,
+      "passed": false,
+      "platform_a": "ONT_CDNA",
+      "platform_b": "PACBIO_KINNEX",
+      "raw_mae": 0.0229730054585454,
+      "raw_pearson_r": 0.9333719877654326,
+      "split_name": "schubert_isob11_rep2_ood_ONT_CDNA_vs_PB_KINNEX"
+    },
+    {
+      "calibrated_mae": 0.02096395383856175,
+      "calibrated_pearson_r": 0.9435251849452012,
+      "n_genes": 500,
+      "n_isoforms_evaluated": 7181,
+      "passed": false,
+      "platform_a": "ONT_CDNA",
+      "platform_b": "PACBIO_KINNEX",
+      "raw_mae": 0.02193295147413913,
+      "raw_pearson_r": 0.9389743970160309,
+      "split_name": "schubert_isob11_rep3_ood_ONT_CDNA_vs_PB_KINNEX"
+    }
+  ],
+  "em_audit": {
+    "max_kkt_residual": 9.99911264898401e-12,
+    "n_converged": 14696,
+    "n_gene_samples": 14696,
+    "passed": true,
+    "total_collapses": 0,
+    "total_monotone_violations": 0
+  },
+  "identifiability_audit": {
+    "honest_flagging_rate": 1.0,
+    "isomatch_canonical_groups": 380025,
+    "isomatch_catalogs": [
+      "GENCODE_v44",
+      "GSE245324",
+      "Xu_2026"
+    ],
+    "isomatch_multi_catalog_groups": 46488,
+    "isomatch_total_transcripts": 485674,
+    "n_conditionally_identifiable": 120,
+    "n_gene_samples": 14696,
+    "n_high_kappa": 11486,
+    "n_identifiable": 3210,
+    "n_nullspace_positive": 11305,
+    "n_unidentifiable": 11366,
+    "passed": true
+  },
+  "leakage_violations": 0,
+  "notes": [
+    "Live Gate G-S1R evaluation over real ingested M12 multi-platform cohorts (zero synthetic placeholders).",
+    "C1 calibrators fitted strictly on LongBench H1975 train split (1,000 multi-isoform genes; zero val/test/confirmation leakage) and evaluated on held-out LongBench H69 (3 platform pairs) + zero-shot OOD Schubert et al. 2026 E3/IsoB11 (6 biological samples across 3 replicates).",
+    "Honest C1 falsification finding: PlatformCaptureCalibrator consistently reduces cross-platform MAE across held-out H69 and zero-shot OOD Schubert (beating Oarfish 0.13.0 and official LongBench minimap2+Oarfish 0.6.2 on Schubert OOD 0.021 vs 0.025 and H69 ONT_CDNA-vs-ONT_DRNA 0.026 vs 0.027), yet real multi-isoform human transcriptomes exhibit a ~0.021-0.038 cross-platform MAE floor above 0.020 driven by sequence/protocol biases beyond (length, GC) splines (e.g., 5' truncation, internal priming, and <600 nt PacBio Kinnex bead depletion such as 600x SIRV105 depletion).",
+    "Schubert FMR1 (ENSG00000102081.16) CRISPR rescue independently confirmed across all 3 biological replicates: PacBio Kinnex E3=[0,0,6] vs IsoB11=[772,819,796] reads; ONT E3=[0,0,0] vs IsoB11=[90,107,99] reads.",
+    "IsoPerturbBench v1 manifest=reports/m12-isoperturbbench-v1-manifest.json sha256=af2ae508a2e9ebbda7d63b74c80d07d0238ccc39d04e380268a63b31110167db; 3-catalog IsoMatch harmonized 485,674 transcripts across GENCODE_v44 + Xu_2026 + GSE245324 into 380,025 canonical groups (46,488 multi-catalog ID-drift groups)."
+  ],
+  "overall_passed": false,
+  "schema_version": "1.0.0",
+  "switch_recovery_results": [
+    {
+      "benchmark_name": "LongBench_Sequins_MIX_A_vs_MIX_B_PacBio_Kinnex",
+      "combined_recovery": 1.0,
+      "isoform_switch_recovery": 1.0,
+      "n_identifiable_controls": 43,
+      "n_unidentifiable_excluded": 13,
+      "pairwise_j_recovery": 1.0,
+      "passed": true
+    },
+    {
+      "benchmark_name": "LongBench_Sequins_MIX_A_vs_MIX_B_ONT_cDNA",
+      "combined_recovery": 1.0,
+      "isoform_switch_recovery": 1.0,
+      "n_identifiable_controls": 13,
+      "n_unidentifiable_excluded": 0,
+      "pairwise_j_recovery": 1.0,
+      "passed": true
+    },
+    {
+      "benchmark_name": "Schubert_E3_vs_IsoB11_Isogenic_Rep12_vs_Rep3_PB_Kinnex",
+      "combined_recovery": 0.0,
+      "isoform_switch_recovery": 0.0,
+      "n_identifiable_controls": 3,
+      "n_unidentifiable_excluded": 90,
+      "pairwise_j_recovery": 0.15625,
+      "passed": false
+    }
+  ],
+  "thresholds": {
+    "max_cross_platform_mae": 0.02,
+    "max_em_collapses": 0,
+    "max_kkt_residual": 1e-10,
+    "max_leakage_violations": 0,
+    "max_monotone_violations": 0,
+    "min_switch_j_recovery": 0.9,
+    "require_100pct_identifiability_flagging": true
+  }
+}

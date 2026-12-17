@@ -1,0 +1,36 @@
+# Data, checkpoints, and local outputs
+data/
+results/
+*.pt
+*.ckpt
+*.safetensors
+*.bam
+*.bai
+*.fastq
+*.fastq.gz
+*.sra
+*.npz
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS & editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+.env
+.env.*
+!.env.example

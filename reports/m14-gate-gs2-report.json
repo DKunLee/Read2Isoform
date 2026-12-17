@@ -1,0 +1,834 @@
+{
+  "caches": {
+    "cellgemma_cache_loaded": true,
+    "cellgemma_cache_path": "/Users/dklee/read2iso/data/m14_stage2b/caches/cellgemma_trans_embeddings.npz",
+    "cellgemma_cache_sha256": "6e870cd248262d958ce40e23212bd76a1022fc1b2481c231bbaa80b218eb76c6",
+    "flashzoi_cache_coverage": {
+      "test": {
+        "complete": true,
+        "coverage_fraction": 1.0,
+        "embedding_dim": 64,
+        "missing_gene_ids_sample": [],
+        "n_covered_genes": 72,
+        "n_missing_genes": 0,
+        "n_required_genes": 72,
+        "n_shape_mismatches": 0,
+        "shape_mismatch_sample": []
+      },
+      "train": {
+        "complete": true,
+        "coverage_fraction": 1.0,
+        "embedding_dim": 64,
+        "missing_gene_ids_sample": [],
+        "n_covered_genes": 423,
+        "n_missing_genes": 0,
+        "n_required_genes": 423,
+        "n_shape_mismatches": 0,
+        "shape_mismatch_sample": []
+      }
+    },
+    "flashzoi_cache_loaded": true,
+    "flashzoi_cache_path": "/Users/dklee/read2iso/data/m14_stage2b/caches/flashzoi_cis_embeddings.npz",
+    "flashzoi_cache_sha256": "8afe52b2d683282c9f163c89e1129545555e0f9d6f0f9bf2276110a91eb24e20"
+  },
+  "config_path": "/Users/dklee/read2iso/configs/m14_stage2b.toml",
+  "cpu_float64_swap_audit": {
+    "max_h_tilde_err": 0.0,
+    "max_j_err": 0.0,
+    "max_overall_err": 0.0,
+    "max_pi_err": 0.0,
+    "max_unk_err": 0.0,
+    "n_pairs_tested": 1,
+    "n_sites_tested": 2,
+    "passed": true,
+    "tolerance": 1e-12
+  },
+  "gate_gs2": {
+    "alphagenome_eval_records": [
+      {
+        "avi_score": 8.902142738192891,
+        "gene_symbol": "UNC13A",
+        "locus_id": "unc13a_rs12973192",
+        "provenance_note": "Live AlphaGenome Atlas AVI query (2026-12-04); ALS/FTD TDP-43 double-hit cryptic exon SNP rs12973192; Atlas: https://deepmind.google.com/science/alphagenome/atlas/variant/chr19-17642430-C-G",
+        "retrieved_utc": "2026-12-05T02:23:57Z",
+        "rna_log2fc": 0.0012462380109354854,
+        "source": "alphagenome_atlas_avi",
+        "splice_score": 0.013248447328805923,
+        "status": "OK",
+        "tissue_ontology": "UBERON:0001870",
+        "variant_key": "chr19:17642430:C>G"
+      },
+      {
+        "avi_score": 0.024635785329042963,
+        "gene_symbol": "UNC13A",
+        "locus_id": "unc13a_rs12608932",
+        "provenance_note": "Live AlphaGenome Atlas AVI query (2026-12-04); ALS/FTD UNC13A intronic risk SNP rs12608932; Atlas: https://deepmind.google.com/science/alphagenome/atlas/variant/chr19-17641880-A-C",
+        "retrieved_utc": "2026-12-05T02:23:57Z",
+        "rna_log2fc": 0.000921945262234658,
+        "source": "alphagenome_atlas_avi",
+        "splice_score": 0.00951807014644146,
+        "status": "OK",
+        "tissue_ontology": "UBERON:0001870",
+        "variant_key": "chr19:17641880:A>C"
+      },
+      {
+        "avi_score": 23.574410165076266,
+        "gene_symbol": "STMN2",
+        "locus_id": "stmn2_ce2a_acceptor",
+        "provenance_note": "Live AlphaGenome Atlas AVI query (2026-12-04); zero-shot chr8 D037 confirmation-chrom eval-only locus (never trained on); STMN2 cryptic exon 2a acceptor; Atlas: https://deepmind.google.com/science/alphagenome/atlas/variant/chr8-79616821-G-T",
+        "retrieved_utc": "2026-12-05T02:23:57Z",
+        "rna_log2fc": 0.0318145789206028,
+        "source": "alphagenome_atlas_avi",
+        "splice_score": 0.42375338077545166,
+        "status": "OK",
+        "tissue_ontology": "UBERON:0001870",
+        "variant_key": "chr8:79616821:G>T"
+      },
+      {
+        "avi_score": 17.055839129913775,
+        "gene_symbol": "CCND1",
+        "locus_id": "ccnd1_rs9344_e4_donor",
+        "provenance_note": "Live AlphaGenome Atlas AVI query (2026-12-04); SF3B4->CCND1 cyclin D1b exon 4 donor SNP rs9344; Atlas: https://deepmind.google.com/science/alphagenome/atlas/variant/chr11-69648142-G-A",
+        "retrieved_utc": "2026-12-05T02:23:57Z",
+        "rna_log2fc": 0.00560819823294878,
+        "source": "alphagenome_atlas_avi",
+        "splice_score": 0.12245351821184158,
+        "status": "OK",
+        "tissue_ontology": "UBERON:0001255",
+        "variant_key": "chr11:69648142:G>A"
+      },
+      {
+        "avi_score": 33.44077769531263,
+        "gene_symbol": "CPEB4",
+        "locus_id": "cpeb4_srrm4_microexon4",
+        "provenance_note": "Live AlphaGenome Atlas AVI query (2026-12-04); SRRM4 neuronal 25-bp microexon 4 locus in CPEB4; Atlas: https://deepmind.google.com/science/alphagenome/atlas/variant/chr5-173943030-G-T",
+        "retrieved_utc": "2026-12-05T02:23:57Z",
+        "rna_log2fc": 0.003295533126220107,
+        "source": "alphagenome_atlas_avi",
+        "splice_score": 0.2648327350616455,
+        "status": "OK",
+        "tissue_ontology": "UBERON:0001894",
+        "variant_key": "chr5:173943030:G>T"
+      }
+    ],
+    "cryptic_exon_loci": [
+      {
+        "alt": "G",
+        "chrom": "chr19",
+        "expected_direction": "cryptic_activation",
+        "gene_id": "ENSG00000130477.16",
+        "gene_symbol": "UNC13A",
+        "is_d037_confirmation_chrom": false,
+        "locus_id": "unc13a_rs12973192",
+        "notes": "ALS/FTD GWAS risk SNP rs12973192 inside TDP-43-repressed UNC13A cryptic exon (GRCh38, minus strand).",
+        "perturbation_id": "TARDBP_KD",
+        "pos_1based": 17642430,
+        "ref": "C",
+        "tissue_ontology": "UBERON:0001870",
+        "window_end_1based": 17688365,
+        "window_start_1based": 17601336
+      },
+      {
+        "alt": "T",
+        "chrom": "chr8",
+        "expected_direction": "cryptic_activation",
+        "gene_id": "ENSG00000104435.14",
+        "gene_symbol": "STMN2",
+        "is_d037_confirmation_chrom": true,
+        "locus_id": "stmn2_ce2a_acceptor",
+        "notes": "TDP-43-repressed STMN2 cryptic exon 2a acceptor hotspot on D037 confirmation chromosome chr8 (strictly zero-shot eval-only).",
+        "perturbation_id": "TARDBP_KD",
+        "pos_1based": 79616821,
+        "ref": "G",
+        "tissue_ontology": "UBERON:0001870",
+        "window_end_1based": 79666158,
+        "window_start_1based": 79611116
+      },
+      {
+        "alt": "A",
+        "chrom": "chr11",
+        "expected_direction": "inclusion_down",
+        "gene_id": "ENSG00000110092.4",
+        "gene_symbol": "CCND1",
+        "is_d037_confirmation_chrom": false,
+        "locus_id": "ccnd1_rs9344_e4_donor",
+        "notes": "SF3B4-KD CCND1 exon 4 / intron 4 splice-donor locus (rs9344 G870A, cyclin D1a/D1b isoform switch).",
+        "perturbation_id": "SF3B4_KD",
+        "pos_1based": 69648142,
+        "ref": "G",
+        "tissue_ontology": "UBERON:0001255",
+        "window_end_1based": 69654474,
+        "window_start_1based": 69641155
+      },
+      {
+        "alt": "T",
+        "chrom": "chr5",
+        "expected_direction": "inclusion_down",
+        "gene_id": "ENSG00000113742.14",
+        "gene_symbol": "CPEB4",
+        "is_d037_confirmation_chrom": false,
+        "locus_id": "cpeb4_srrm4_microexon4",
+        "notes": "SRRM4-regulated 25-nt neuronal microexon 4 hotspot in CPEB4 (chr5:173943025-173943049, GRCh38).",
+        "perturbation_id": "SRRM4_KD",
+        "pos_1based": 173943030,
+        "ref": "G",
+        "tissue_ontology": "UBERON:0001894",
+        "window_end_1based": 173961980,
+        "window_start_1based": 173888348
+      }
+    ],
+    "notes": [
+      "primary_model=IsoGemmaCisTrans; split=test; models_evaluated=6; samples=750 (identifiable=72); genes=72; contrasts=366; confirmation_locked_touched=False.",
+      "alphagenome_eval_records=5 (usage_policy=EVAL_ONLY_NEVER_TRAIN); cryptic_exon_loci=4.",
+      "R03 subgate beat_meanshift_ci=FAIL (thresholds never relaxed).",
+      "R03 subgate beat_rhaister_ci=FAIL (thresholds never relaxed).",
+      "R03 subgate beat_marginal_delta_j_ci=FAIL (thresholds never relaxed).",
+      "R03 subgate beat_static_baselines_ci=FAIL (thresholds never relaxed)."
+    ],
+    "overall_status": "FAIL",
+    "paired_bootstrap_cis": [
+      {
+        "ci_high": 0.008975890639032097,
+        "ci_low": -0.03433092857929675,
+        "ci_strictly_positive": false,
+        "comparator_name": "FlashzoiStaticBaseline",
+        "mean_diff": -0.00831343851986954,
+        "metric_name": "isoform_jsd",
+        "n_bootstrap": 2000,
+        "n_genes": 7,
+        "seed": 1337
+      },
+      {
+        "ci_high": 0.001759782691816735,
+        "ci_low": -0.02269837737669127,
+        "ci_strictly_positive": false,
+        "comparator_name": "HelixStaticCisRBPBaseline",
+        "mean_diff": -0.006954746663644296,
+        "metric_name": "isoform_jsd",
+        "n_bootstrap": 2000,
+        "n_genes": 7,
+        "seed": 1337
+      },
+      {
+        "ci_high": 4.999337359210412e-05,
+        "ci_low": -0.0023874069592984223,
+        "ci_strictly_positive": false,
+        "comparator_name": "MarginalOnlyAblation",
+        "mean_diff": -0.0008422887053895909,
+        "metric_name": "isoform_jsd",
+        "n_bootstrap": 2000,
+        "n_genes": 7,
+        "seed": 1337
+      },
+      {
+        "ci_high": 0.0028710835721628826,
+        "ci_low": -0.0008735077937716702,
+        "ci_strictly_positive": false,
+        "comparator_name": "MeanShiftBaseline",
+        "mean_diff": 0.0009739024641473608,
+        "metric_name": "isoform_jsd",
+        "n_bootstrap": 2000,
+        "n_genes": 7,
+        "seed": 1337
+      },
+      {
+        "ci_high": 0.0028710835721628826,
+        "ci_low": -0.0008735077937716702,
+        "ci_strictly_positive": false,
+        "comparator_name": "RhaisterBaseline",
+        "mean_diff": 0.0009739024641473608,
+        "metric_name": "isoform_jsd",
+        "n_bootstrap": 2000,
+        "n_genes": 7,
+        "seed": 1337
+      },
+      {
+        "ci_high": 0.00019408487457898507,
+        "ci_low": -0.0021169217893276353,
+        "ci_strictly_positive": false,
+        "comparator_name": "MarginalOnlyAblation",
+        "mean_diff": -0.0006874567855386052,
+        "metric_name": "multi_site_isoform_jsd",
+        "n_bootstrap": 2000,
+        "n_genes": 8,
+        "seed": 1337
+      }
+    ],
+    "schema_version": 1,
+    "split_summaries": {
+      "test": {
+        "FlashzoiStaticBaseline": {
+          "delta_j_metrics": {
+            "bootstrap_vs_marginal_ci": {
+              "ci_high": 0.01765645628424055,
+              "ci_low": -0.08975213105346587,
+              "ci_strictly_positive": false,
+              "comparator_name": "MarginalOnlyAblation",
+              "mean_diff": -0.029131758812524312,
+              "metric_name": "multi_site_isoform_jsd",
+              "n_bootstrap": 2000,
+              "n_genes": 8,
+              "seed": 1337
+            },
+            "delta_j_mae": 9.870786422142409,
+            "mean_abs_delta_j": 0.0,
+            "model_name": "FlashzoiStaticBaseline",
+            "n_active_pairs": 2845,
+            "n_genes_with_pairs": 65,
+            "observed_delta_j_corr": null,
+            "status": "FAIL"
+          },
+          "mean_jsd": 0.022221814833483077,
+          "mean_l1": 0.17536015794344748,
+          "model_name": "FlashzoiStaticBaseline",
+          "n_contrasts": 366,
+          "n_identifiable_samples": 72,
+          "n_samples": 750,
+          "normalized_recovery_vs_meanshift": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "MeanShiftBaseline",
+            "candidate_error": 0.01654767879875513,
+            "degenerate_baseline": false,
+            "model_name": "FlashzoiStaticBaseline",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.4332330699650965,
+            "split_name": "test"
+          },
+          "normalized_recovery_vs_rhaister": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "RhaisterBaseline",
+            "candidate_error": 0.01654767879875513,
+            "degenerate_baseline": false,
+            "model_name": "FlashzoiStaticBaseline",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.4332330699650965,
+            "split_name": "test"
+          },
+          "split_name": "test",
+          "weighted_read_nll": 0.31948338040810603
+        },
+        "HelixStaticCisRBPBaseline": {
+          "delta_j_metrics": {
+            "bootstrap_vs_marginal_ci": {
+              "ci_high": 0.015337996761128916,
+              "ci_low": -0.03191745524304802,
+              "ci_strictly_positive": false,
+              "comparator_name": "MarginalOnlyAblation",
+              "mean_diff": -0.006807864618675089,
+              "metric_name": "multi_site_isoform_jsd",
+              "n_bootstrap": 2000,
+              "n_genes": 8,
+              "seed": 1337
+            },
+            "delta_j_mae": 9.870786422142409,
+            "mean_abs_delta_j": 0.0,
+            "model_name": "HelixStaticCisRBPBaseline",
+            "n_active_pairs": 2845,
+            "n_genes_with_pairs": 65,
+            "observed_delta_j_corr": null,
+            "status": "FAIL"
+          },
+          "mean_jsd": 0.020423141094294047,
+          "mean_l1": 0.15316915767639938,
+          "model_name": "HelixStaticCisRBPBaseline",
+          "n_contrasts": 366,
+          "n_identifiable_samples": 72,
+          "n_samples": 750,
+          "normalized_recovery_vs_meanshift": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "MeanShiftBaseline",
+            "candidate_error": 0.018372782567303396,
+            "degenerate_baseline": false,
+            "model_name": "HelixStaticCisRBPBaseline",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.3707222808402162,
+            "split_name": "test"
+          },
+          "normalized_recovery_vs_rhaister": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "RhaisterBaseline",
+            "candidate_error": 0.018372782567303396,
+            "degenerate_baseline": false,
+            "model_name": "HelixStaticCisRBPBaseline",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.3707222808402162,
+            "split_name": "test"
+          },
+          "split_name": "test",
+          "weighted_read_nll": 0.3026974983980171
+        },
+        "IsoGemmaCisTrans": {
+          "delta_j_metrics": {
+            "bootstrap_vs_marginal_ci": {
+              "ci_high": 0.00019408487457898507,
+              "ci_low": -0.0021169217893276353,
+              "ci_strictly_positive": false,
+              "comparator_name": "MarginalOnlyAblation",
+              "mean_diff": -0.0006874567855386052,
+              "metric_name": "multi_site_isoform_jsd",
+              "n_bootstrap": 2000,
+              "n_genes": 8,
+              "seed": 1337
+            },
+            "delta_j_mae": 9.86944809629052,
+            "mean_abs_delta_j": 0.0015230577915328486,
+            "model_name": "IsoGemmaCisTrans",
+            "n_active_pairs": 2845,
+            "n_genes_with_pairs": 65,
+            "observed_delta_j_corr": 0.4594693681288662,
+            "status": "FAIL"
+          },
+          "mean_jsd": 0.02676867033810421,
+          "mean_l1": 0.16455751474595887,
+          "model_name": "IsoGemmaCisTrans",
+          "n_contrasts": 366,
+          "n_identifiable_samples": 72,
+          "n_samples": 750,
+          "normalized_recovery_vs_meanshift": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "MeanShiftBaseline",
+            "candidate_error": 0.027664442424423792,
+            "degenerate_baseline": false,
+            "model_name": "IsoGemmaCisTrans",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.052477915803057607,
+            "split_name": "test"
+          },
+          "normalized_recovery_vs_rhaister": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "RhaisterBaseline",
+            "candidate_error": 0.027664442424423792,
+            "degenerate_baseline": false,
+            "model_name": "IsoGemmaCisTrans",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.052477915803057607,
+            "split_name": "test"
+          },
+          "split_name": "test",
+          "weighted_read_nll": 0.30454979222899164
+        },
+        "MarginalOnlyAblation": {
+          "delta_j_metrics": {
+            "bootstrap_vs_marginal_ci": null,
+            "delta_j_mae": 9.870786422142409,
+            "mean_abs_delta_j": 0.0,
+            "model_name": "MarginalOnlyAblation",
+            "n_active_pairs": 2845,
+            "n_genes_with_pairs": 65,
+            "observed_delta_j_corr": null,
+            "status": "NOT_AVAILABLE"
+          },
+          "mean_jsd": 0.025838428976087992,
+          "mean_l1": 0.16056874693393142,
+          "model_name": "MarginalOnlyAblation",
+          "n_contrasts": 366,
+          "n_identifiable_samples": 72,
+          "n_samples": 750,
+          "normalized_recovery_vs_meanshift": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "MeanShiftBaseline",
+            "candidate_error": 0.02657238016699677,
+            "degenerate_baseline": false,
+            "model_name": "MarginalOnlyAblation",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.08988163753202072,
+            "split_name": "test"
+          },
+          "normalized_recovery_vs_rhaister": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "RhaisterBaseline",
+            "candidate_error": 0.02657238016699677,
+            "degenerate_baseline": false,
+            "model_name": "MarginalOnlyAblation",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.08988163753202072,
+            "split_name": "test"
+          },
+          "split_name": "test",
+          "weighted_read_nll": 0.3034835683543233
+        },
+        "MeanShiftBaseline": {
+          "delta_j_metrics": {
+            "bootstrap_vs_marginal_ci": {
+              "ci_high": -0.0007074924126122697,
+              "ci_low": -0.027910657148318946,
+              "ci_strictly_positive": false,
+              "comparator_name": "MarginalOnlyAblation",
+              "mean_diff": -0.011108992628728127,
+              "metric_name": "multi_site_isoform_jsd",
+              "n_bootstrap": 2000,
+              "n_genes": 8,
+              "seed": 1337
+            },
+            "delta_j_mae": 9.870786422142409,
+            "mean_abs_delta_j": 0.0,
+            "model_name": "MeanShiftBaseline",
+            "n_active_pairs": 2845,
+            "n_genes_with_pairs": 65,
+            "observed_delta_j_corr": null,
+            "status": "FAIL"
+          },
+          "mean_jsd": 0.028670129346813563,
+          "mean_l1": 0.1819260041877708,
+          "model_name": "MeanShiftBaseline",
+          "n_contrasts": 366,
+          "n_identifiable_samples": 72,
+          "n_samples": 750,
+          "normalized_recovery_vs_meanshift": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "MeanShiftBaseline",
+            "candidate_error": 0.029196620201069362,
+            "degenerate_baseline": false,
+            "model_name": "MeanShiftBaseline",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.0,
+            "split_name": "test"
+          },
+          "normalized_recovery_vs_rhaister": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "RhaisterBaseline",
+            "candidate_error": 0.029196620201069362,
+            "degenerate_baseline": false,
+            "model_name": "MeanShiftBaseline",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.0,
+            "split_name": "test"
+          },
+          "split_name": "test",
+          "weighted_read_nll": 0.30901639598583674
+        },
+        "RhaisterBaseline": {
+          "delta_j_metrics": {
+            "bootstrap_vs_marginal_ci": {
+              "ci_high": -0.0007074924126122697,
+              "ci_low": -0.027910657148318946,
+              "ci_strictly_positive": false,
+              "comparator_name": "MarginalOnlyAblation",
+              "mean_diff": -0.011108992628728127,
+              "metric_name": "multi_site_isoform_jsd",
+              "n_bootstrap": 2000,
+              "n_genes": 8,
+              "seed": 1337
+            },
+            "delta_j_mae": 9.870786422142409,
+            "mean_abs_delta_j": 0.0,
+            "model_name": "RhaisterBaseline",
+            "n_active_pairs": 2845,
+            "n_genes_with_pairs": 65,
+            "observed_delta_j_corr": null,
+            "status": "FAIL"
+          },
+          "mean_jsd": 0.028670129346813563,
+          "mean_l1": 0.1819260041877708,
+          "model_name": "RhaisterBaseline",
+          "n_contrasts": 366,
+          "n_identifiable_samples": 72,
+          "n_samples": 750,
+          "normalized_recovery_vs_meanshift": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "MeanShiftBaseline",
+            "candidate_error": 0.029196620201069362,
+            "degenerate_baseline": false,
+            "model_name": "RhaisterBaseline",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.0,
+            "split_name": "test"
+          },
+          "normalized_recovery_vs_rhaister": {
+            "baseline_error": 0.029196620201069362,
+            "baseline_name": "RhaisterBaseline",
+            "candidate_error": 0.029196620201069362,
+            "degenerate_baseline": false,
+            "model_name": "RhaisterBaseline",
+            "n_contrasts": 31,
+            "normalized_recovery": 0.0,
+            "split_name": "test"
+          },
+          "split_name": "test",
+          "weighted_read_nll": 0.30901639598583674
+        }
+      }
+    },
+    "subgate_statuses": {
+      "beat_marginal_delta_j_ci": "FAIL",
+      "beat_meanshift_ci": "FAIL",
+      "beat_rhaister_ci": "FAIL",
+      "beat_static_baselines_ci": "FAIL"
+    },
+    "test_receipt": {
+      "checkpoint_path": "/Users/dklee/read2iso/data/m14_stage2b/checkpoints/isogemma_full_cand0_lr3em03.pt",
+      "checkpoint_sha256": "4fb213776bc80df01a009ad973af647577ca9c5311e7e11cabc7954ad0872334",
+      "confirmation_locked_touched": false,
+      "evaluated_utc": "2026-12-05T03:40:18Z",
+      "manifest_sha256": "af2ae508a2e9ebbda7d63b74c80d07d0238ccc39d04e380268a63b31110167db",
+      "receipt_sha256": "f6ab60db5b7a53b27d5118b13528cf189c99180761546374d23c3ed75b95089a",
+      "schema_version": 1,
+      "test_gene_count": 72,
+      "test_sample_ids": [
+        "schubert_e3_rep1_kinnex",
+        "schubert_e3_rep1_ont",
+        "schubert_e3_rep2_kinnex",
+        "schubert_e3_rep2_ont",
+        "schubert_e3_rep3_kinnex",
+        "schubert_e3_rep3_ont",
+        "schubert_isob11_rep1_kinnex",
+        "schubert_isob11_rep1_ont",
+        "schubert_isob11_rep2_kinnex",
+        "schubert_isob11_rep2_ont",
+        "schubert_isob11_rep3_kinnex",
+        "schubert_isob11_rep3_ont"
+      ]
+    }
+  },
+  "generated_utc": "2026-12-05T03:40:18Z",
+  "governance": {
+    "allow_training_on_eval_only_outputs": false,
+    "alphagenome_cache": {
+      "n_records": 5,
+      "path": "/Users/dklee/read2iso/data/m14_stage2b/alphagenome_eval_only_cache.json",
+      "status": "LOADED",
+      "usage_policy": "EVAL_ONLY_NEVER_TRAIN"
+    },
+    "confirmation_locked_touched": false,
+    "include_nuisance_at_eval": false,
+    "manifest_path": "/Users/dklee/read2iso/reports/m12-isoperturbbench-v1-manifest.json",
+    "manifest_sha256": "af2ae508a2e9ebbda7d63b74c80d07d0238ccc39d04e380268a63b31110167db"
+  },
+  "models": {
+    "baselines_fitted_strictly_on_train": [
+      "MeanShiftBaseline",
+      "RhaisterBaseline",
+      "HelixStaticCisRBPBaseline",
+      "FlashzoiStaticBaseline"
+    ],
+    "marginal_source": {
+      "checkpoint_path": "/Users/dklee/read2iso/data/m14_stage2b/checkpoints/isogemma_marginal_j0.pt",
+      "checkpoint_sha256": "da5a322bb00fedb09f30ba789035e58d03ac69087e99300db6ff4e1a6d7a2f8d",
+      "kind": "trained_zero_delta_j_checkpoint"
+    },
+    "primary_checkpoint_path": "/Users/dklee/read2iso/data/m14_stage2b/checkpoints/isogemma_full_cand0_lr3em03.pt",
+    "primary_checkpoint_sha256": "4fb213776bc80df01a009ad973af647577ca9c5311e7e11cabc7954ad0872334",
+    "primary_model_name": "IsoGemmaCisTrans",
+    "test_eval_contrast_count": 366,
+    "test_eval_sample_count": 750,
+    "train_fit_contrast_count": 9,
+    "train_fit_sample_count": 4966
+  },
+  "report_sha256": "55c089862b5533e1d112c0de52a393fb8ab5cf800769d104bf78c53ece6964b6",
+  "schema_version": 1,
+  "supplementary_matrices": {
+    "longbench": {
+      "files": [
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h146_ont_cdna.tsv",
+          "cell_line": "H146",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/ont_bulk_H146_matrix.tsv.gz",
+          "platform": "ONT_CDNA",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h146_pacbio_kinnex.tsv",
+          "cell_line": "H146",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/pb_bulk_H146_matrix.tsv.gz",
+          "platform": "PACBIO_KINNEX",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h146_ont_drna.tsv",
+          "cell_line": "H146",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/dRNA_bulk_H146_matrix.tsv.gz",
+          "platform": "ONT_DRNA",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h211_ont_cdna.tsv",
+          "cell_line": "H211",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/ont_bulk_H211_matrix.tsv.gz",
+          "platform": "ONT_CDNA",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h211_pacbio_kinnex.tsv",
+          "cell_line": "H211",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/pb_bulk_H211_matrix.tsv.gz",
+          "platform": "PACBIO_KINNEX",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h211_ont_drna.tsv",
+          "cell_line": "H211",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/dRNA_bulk_H211_matrix.tsv.gz",
+          "platform": "ONT_DRNA",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h2228_ont_cdna.tsv",
+          "cell_line": "H2228",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/ont_bulk_H2228_matrix.tsv.gz",
+          "platform": "ONT_CDNA",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h2228_pacbio_kinnex.tsv",
+          "cell_line": "H2228",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/pb_bulk_H2228_matrix.tsv.gz",
+          "platform": "PACBIO_KINNEX",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h2228_ont_drna.tsv",
+          "cell_line": "H2228",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/dRNA_bulk_H2228_matrix.tsv.gz",
+          "platform": "ONT_DRNA",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h526_ont_cdna.tsv",
+          "cell_line": "H526",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/ont_bulk_H526_matrix.tsv.gz",
+          "platform": "ONT_CDNA",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h526_pacbio_kinnex.tsv",
+          "cell_line": "H526",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/pb_bulk_H526_matrix.tsv.gz",
+          "platform": "PACBIO_KINNEX",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_h526_ont_drna.tsv",
+          "cell_line": "H526",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/dRNA_bulk_H526_matrix.tsv.gz",
+          "platform": "ONT_DRNA",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_hcc827_ont_cdna.tsv",
+          "cell_line": "HCC827",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/ont_bulk_HCC827_matrix.tsv.gz",
+          "platform": "ONT_CDNA",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_hcc827_pacbio_kinnex.tsv",
+          "cell_line": "HCC827",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/pb_bulk_HCC827_matrix.tsv.gz",
+          "platform": "PACBIO_KINNEX",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_hcc827_ont_drna.tsv",
+          "cell_line": "HCC827",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/dRNA_bulk_HCC827_matrix.tsv.gz",
+          "platform": "ONT_DRNA",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_shp77_ont_cdna.tsv",
+          "cell_line": "SHP77",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/ont_bulk_SHP77_matrix.tsv.gz",
+          "platform": "ONT_CDNA",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_shp77_pacbio_kinnex.tsv",
+          "cell_line": "SHP77",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/pb_bulk_SHP77_matrix.tsv.gz",
+          "platform": "PACBIO_KINNEX",
+          "status": "OK"
+        },
+        {
+          "canonical_tsv": "/Users/dklee/read2iso/data/m14_stage2b/prepared_tables/longbench/longbench_matrix_shp77_ont_drna.tsv",
+          "cell_line": "SHP77",
+          "n_genes": 256,
+          "n_samples": 256,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longbench_counts/dRNA_bulk_SHP77_matrix.tsv.gz",
+          "platform": "ONT_DRNA",
+          "status": "OK"
+        }
+      ],
+      "n_contrasts": 0,
+      "n_genes": 357,
+      "n_samples": 4608,
+      "status": "OK"
+    },
+    "longcell": {
+      "files": [
+        {
+          "n_contrasts": 3,
+          "n_genes": 5,
+          "n_samples": 8,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longcell/extracted/Jurkat_sig.tsv",
+          "status": "OK"
+        },
+        {
+          "n_contrasts": 6,
+          "n_genes": 7,
+          "n_samples": 13,
+          "path": "/Users/dklee/read2iso/data/m12_ingest/processed/longcell/extracted/Jurkat_stim_sig.tsv",
+          "status": "OK"
+        }
+      ],
+      "n_contrasts": 9,
+      "n_genes": 8,
+      "n_samples": 21,
+      "status": "OK"
+    },
+    "option_a_test": {
+      "files": [],
+      "n_contrasts": 0,
+      "n_genes": 0,
+      "n_samples": 0,
+      "status": "NOT_AVAILABLE"
+    },
+    "option_a_train": {
+      "files": [],
+      "n_contrasts": 0,
+      "n_genes": 0,
+      "n_samples": 0,
+      "status": "NOT_AVAILABLE"
+    },
+    "option_a_val": {
+      "files": [],
+      "n_contrasts": 0,
+      "n_genes": 0,
+      "n_samples": 0,
+      "status": "SKIPPED"
+    }
+  }
+}

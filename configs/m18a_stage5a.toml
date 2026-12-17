@@ -1,0 +1,103 @@
+# Configuration for M18A Stage 5A: Frozen-psi Steric-Blocking ASO Inverse Design,
+# Two-Stage Reliability-Gated Abstention, Public Multi-Tissue Off-Target Safety,
+# & Single-Touch Gate G-S5A (`M18A-T4`, `D037`/`D038`/`D045`/`D047`/`D049`).
+
+[governance]
+allow_training_on_eval_only_outputs = false
+eval_only_blocked_models = ["alphagenome", "alphagenome_atlas", "alphagenome_2", "alphafold3"]
+expected_benchmark_source_hash = "2ad00cd62c8846cc6cb91d603f8ab515bbb8d527f7d6793e197795b64a75dd36"
+expected_vault_seal_sha256 = "c88d3cf09dd74360f70ec08ed7f73435f81f192948f61bb1395324dc99203327"
+d037_excluded_train_chroms = ["chr8", "chr9", "chr18"]
+forbid_gse245324_local = true
+forbid_k562_treated_in_fit = true
+lim2020_cd274_chr9_blind_eval_only = true
+audited_stage5_modules = [
+  "src/read2iso/stage5/cis_adapter.py",
+  "src/read2iso/stage5/steric_planner.py",
+  "src/read2iso/stage5/reliability.py",
+  "src/read2iso/stage5/safety.py",
+]
+
+[paths]
+dev_cache_json = "data/m18a_stage5a/m18a_dev_cache.json"
+dev_cache_npz = "data/m18a_stage5a/m18a_dev_cache.npz"
+vault_manifest_json = "data/m18a_blind_vault/vault_manifest.sha256.json"
+sealed_vault_dir = "data/m18a_blind_vault/sealed_vault"
+gencode_gtf_gz = "data/m12_ingest/refs/gencode.v44.annotation.gtf.gz"
+gencode_transcripts_fa_gz = "data/m12_ingest/refs/gencode.v44.transcripts.fa.gz"
+m2_shortlist_tsv = "reports/m2-shortlist.tsv"
+stage3_bundle_path = "data/m15_stage3/stage3_bundle.json"
+public_safety_profiles_json = "data/m18a_stage5a/public_safety_profiles.json"
+
+[outputs]
+dev_preflight_report_path = "reports/m18a-gate-gs5a-dev-preflight.json"
+unblind_report_path = "reports/m18a-gate-gs5a-report.json"
+unblind_receipt_path = "reports/m18a-gate-gs5a-receipt.json"
+
+[cis_adapter]
+n_genes = 6
+k_iso = 4
+horizon_hours = 720.0
+dt_base_hours = 0.25
+dt_event_hours = 0.05
+event_window_hours = 12.0
+taylor_threshold = 1e-6
+seed = 20261214
+
+[planner]
+ref_context = "HepG2"
+n_cv_folds = 4
+l2_reg = 1.0
+pnorm_sharp_p = 3.0
+safety_penalty_weight = 0.015
+min_headroom = 0.02
+dev_train_chroms = [
+  "chr1", "chr2", "chr4", "chr6", "chr7", "chr10", "chr12",
+  "chr13", "chr14", "chr16", "chr17", "chr20", "chr21", "chr22",
+]
+holdout_6_chroms = ["chr3", "chr5", "chr11", "chr15", "chr19", "chrX"]
+hit_rescue_threshold = 0.02
+seed = 42
+
+[reliability]
+min_headroom = 0.01
+ood_d2_ceiling = 25.0
+dispersion_penalty_weight = 0.5
+d2_shift_penalty_weight = 0.05
+epistemic_phys_z = 0.005
+target_coverage = 0.30
+high_conf_precision_target = 0.80
+eb_prior_pool_size = 40.0
+min_mad_scale = 1e-3
+max_scale_ratio = 5.0
+use_stage3_pava_calibration = true
+seed = 42
+
+[safety]
+max_mismatches = 3
+splice_proximity_bp = 100
+max_gencode_splice_windows = 128
+splice_window_half_bp = 30
+hard_block_zero_mm_offtarget = true
+hard_block_constrained_1mm_splice = true
+loeuf_constraint_cutoff = 0.35
+pli_constraint_cutoff = 0.90
+gtex_expression_tpm_cutoff = 1.0
+max_allowed_hazard_score = 5.0
+gc_min = 0.25
+gc_max = 0.75
+max_homopolymer_run = 4
+
+[gate_gs5a]
+max_rel_l2 = 1e-3
+max_swap_err = 1e-12
+max_flux_err = 1e-12
+max_null_diff = 1e-12
+min_dev_holdout_coverage = 0.25
+min_blind_coverage = 0.25
+d045_high_conf_precision_target = 0.80
+max_lim2020_holm_fisher_p = 0.01
+min_lim2020_n_max_pack = 15
+n_bootstrap = 1000
+n_spatial_permutations = 2000
+seed = 42

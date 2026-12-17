@@ -1,0 +1,392 @@
+{
+  "checkpoint_verification": {
+    "config_path": "configs/m13_stage2a.toml",
+    "hf_metadata": {
+      "google/cellgemma-e4b": {
+        "accessible": true,
+        "allowed_for_training": true,
+        "architectures": [
+          "Gemma4ForCausalLM"
+        ],
+        "eval_only_blocked": false,
+        "gated": false,
+        "http_status": 200,
+        "license_id": "apache-2.0",
+        "model_id": "google/cellgemma-e4b",
+        "private": false,
+        "reason": "approved open-weight checkpoint verified",
+        "safetensors_bytes": 15461062740,
+        "safetensors_gib": 14.3992,
+        "transformers_version": "5.18.0.dev0"
+      },
+      "johahi/flashzoi-replicate-0": {
+        "accessible": true,
+        "allowed_for_training": true,
+        "architectures": [
+          "Borzoi"
+        ],
+        "eval_only_blocked": false,
+        "gated": false,
+        "http_status": 200,
+        "license_id": "mit",
+        "model_id": "johahi/flashzoi-replicate-0",
+        "private": false,
+        "reason": "approved open-weight checkpoint verified",
+        "safetensors_bytes": 788417836,
+        "safetensors_gib": 0.7343,
+        "transformers_version": "4.34.1"
+      }
+    },
+    "live_hf_checked": true,
+    "offline": false,
+    "passed": true,
+    "registry_policy": {
+      "admitted_backbones": {
+        "google/cellgemma-e4b": {
+          "admitted": true,
+          "eval_only": false,
+          "gated": false,
+          "license_id": "apache-2.0",
+          "role": "trans",
+          "source_url": "https://huggingface.co/google/cellgemma-e4b"
+        },
+        "johahi/flashzoi-replicate-0": {
+          "admitted": true,
+          "eval_only": false,
+          "gated": false,
+          "license_id": "mit",
+          "role": "cis",
+          "source_url": "https://huggingface.co/johahi/flashzoi-replicate-0"
+        }
+      },
+      "allow_training_on_eval_only_outputs": false,
+      "approved_open_weight_licenses": [
+        "apache-2.0",
+        "bsd-2-clause",
+        "bsd-3-clause",
+        "cc-by-4.0",
+        "cc0-1.0",
+        "isc",
+        "mit",
+        "mpl-2.0"
+      ],
+      "eval_only_blocked_models": {
+        "alphafold3": {
+          "blocked": true,
+          "error": "Model 'alphafold3' is restricted to evaluation/analysis only under D037/D038",
+          "is_eval_only": true
+        },
+        "alphagenome": {
+          "blocked": true,
+          "error": "Model 'alphagenome' is restricted to evaluation/analysis only under D037/D038",
+          "is_eval_only": true
+        },
+        "alphagenome_2": {
+          "blocked": true,
+          "error": "Model 'alphagenome_2' is restricted to evaluation/analysis only under D037/D038",
+          "is_eval_only": true
+        },
+        "alphagenome_atlas": {
+          "blocked": true,
+          "error": "Model 'alphagenome_atlas' is restricted to evaluation/analysis only under D037/D038",
+          "is_eval_only": true
+        }
+      },
+      "eval_only_override_blocked": true,
+      "eval_only_override_error": "allow_training_on_eval_only_outputs=True is unconditionally prohibited under D037/D038",
+      "passed": true,
+      "unregistered_model_blocked": true,
+      "unregistered_model_error": "Model 'unknown-org/unregistered-proprietary-model' is not registered in OpenWeightLicenseRegistry"
+    }
+  },
+  "colab_gpu_verification": {
+    "cis_architectures": [
+      "Borzoi"
+    ],
+    "cis_attention_backend": "torch.nn.functional.scaled_dot_product_attention (RoPE+GQA)",
+    "cis_elapsed_seconds": 1.995,
+    "cis_emb_bins": 6144,
+    "cis_emb_dim": 1536,
+    "cis_film_grad_nonzero": true,
+    "cis_film_grad_norm": 0.075305,
+    "cis_film_init_diff": 0.0,
+    "cis_missing_keys": 0,
+    "cis_model_id": "johahi/flashzoi-replicate-0",
+    "cis_param_count": 197079435,
+    "cis_peak_vram_gib": 2.138,
+    "cis_unexpected_keys": 0,
+    "cuda_version": "13.0",
+    "elapsed_seconds": 53.85,
+    "gpu_name": "NVIDIA L4",
+    "gpu_total_vram_gib": 22.03,
+    "passed": true,
+    "peak_vram_gib": 14.416,
+    "runtime_notes": "borzoi-pytorch 0.5.1 pins transformers<5.0.0 whereas google/cellgemma-e4b (gemma4_text) requires transformers>=5.18.0; install borzoi-pytorch with --no-deps (or upgrade transformers afterwards) and use PyTorch SDPA GQA+RoPE when flash-attn is not prebuilt.",
+    "torch_version": "2.14.1+cu130",
+    "trans_architecture": "gemma4_text",
+    "trans_elapsed_seconds": 51.855,
+    "trans_hidden_size": 2560,
+    "trans_lora_b_grad_norm": 0.033242,
+    "trans_lora_grad_nonzero": true,
+    "trans_model_id": "google/cellgemma-e4b",
+    "trans_param_count": 7730531328,
+    "trans_peak_vram_gib": 14.416,
+    "trans_z_ctrl_max_abs": 0.0,
+    "trans_z_pert_init_max_abs": 0.0,
+    "transformers_version": "5.24.0"
+  },
+  "schema_version": "1.0.0",
+  "smoke_train": {
+    "config_path": "configs/m13_stage2a.toml",
+    "cpu_float64_audit": {
+      "device": "cpu",
+      "dtype": "float64",
+      "finite_diff_gradcheck": {
+        "all_finite": true,
+        "gene_id": "SYNTH_MODE_B_CRYPTIC_001",
+        "has_nonzero_grad": true,
+        "max_abs_err": 3.2115174777337663e-10,
+        "max_rel_err": 5.28324678145495e-07,
+        "n_params_checked": 12,
+        "passed": true,
+        "tol_rel": 1e-05
+      },
+      "mode_b_cryptic_swap_audit": {
+        "gene_id": "SYNTH_MODE_B_CRYPTIC_001",
+        "has_unk": true,
+        "is_mode_b_expanded": true,
+        "max_h_tilde_err": 0.0,
+        "max_j_err": 0.0,
+        "max_overall_err": 0.0,
+        "max_pi_err": 0.0,
+        "max_unk_err": 0.0,
+        "n_pairs_tested": 3,
+        "n_sites_tested": 3,
+        "passed": true,
+        "tolerance": 1e-12
+      },
+      "real_sample_swap_audit": {
+        "gene_id": "ENSG00000008394.13",
+        "max_h_tilde_err": 0.0,
+        "max_j_err": 0.0,
+        "max_overall_err": 0.0,
+        "max_pi_err": 0.0,
+        "max_unk_err": 0.0,
+        "n_pairs": 1,
+        "n_pairs_tested": 1,
+        "n_sites": 2,
+        "n_sites_tested": 2,
+        "passed": true,
+        "sample_id": "gse245324_SRR26381931",
+        "tolerance": 1e-12
+      }
+    },
+    "dataset": {
+      "allowed_roles": [
+        "train"
+      ],
+      "batches": [
+        "gse245324_local:ONT_CDNA",
+        "longbench:ONT_CDNA",
+        "longbench:ONT_DRNA",
+        "longbench:PACBIO_KINNEX"
+      ],
+      "calibrator": {
+        "loaded": true,
+        "path": "/Users/dklee/read2iso/data/m12_ingest/calibrators/m125_hierarchical_calibrator.json",
+        "platforms": [
+          "ONT_CDNA",
+          "ONT_DRNA",
+          "PACBIO_KINNEX"
+        ],
+        "sha256": "0146e7d9183fa5a3b8ddd30e2e829ff5c4ed1a5efce9b82407cbbc9f695a9aa6"
+      },
+      "d037_gene_violations": [],
+      "n_contrast_pairs": 0,
+      "n_samples": 48,
+      "n_unique_genes": 14,
+      "platforms": [
+        "ONT_CDNA",
+        "ONT_DRNA",
+        "PACBIO_KINNEX"
+      ],
+      "store_root": "/Users/dklee/read2iso/data/isoperturbbench_v1"
+    },
+    "governance": {
+      "allow_training_on_eval_only_outputs": false,
+      "cis_license_id": "mit",
+      "cis_model_id": "johahi/flashzoi-replicate-0",
+      "eval_only_blocked_models": {
+        "alphafold3": true,
+        "alphagenome": true,
+        "alphagenome_2": true,
+        "alphagenome_atlas": true
+      },
+      "eval_only_override_blocked": true,
+      "manifest_path": "/Users/dklee/read2iso/reports/m12-isoperturbbench-v1-manifest.json",
+      "manifest_sha256": "af2ae508a2e9ebbda7d63b74c80d07d0238ccc39d04e380268a63b31110167db",
+      "n_forbidden_d037_gene_ids": 46,
+      "trans_license_id": "apache-2.0",
+      "trans_model_id": "google/cellgemma-e4b"
+    },
+    "passed": true,
+    "seed": 1337,
+    "smoke_training": {
+      "all_losses_finite": true,
+      "checkpoint_roundtrip": {
+        "benchmark_source_hash": "2ad00cd62c8846cc6cb91d603f8ab515bbb8d527f7d6793e197795b64a75dd36",
+        "ephemeral_tempdir_used": true,
+        "max_prediction_drift": 0.0,
+        "max_weight_drift": 0.0,
+        "passed": true,
+        "schema_version": 1,
+        "state_sha256": "6d1960644d7154a2c626bb9bb937cbc8e39c87def882e84adad49a4245eef226"
+      },
+      "control_baseline_max_abs_z_trans": 0.0,
+      "device": "mps",
+      "dtype": "float32",
+      "effective_weight_sum": 10.611735194799127,
+      "elapsed_seconds": 10.4327,
+      "final_loss": 0.08750677108764648,
+      "frozen_parameter_count": 5376,
+      "include_nuisance_false_max_abs_nuisance": 0.0,
+      "include_nuisance_false_max_bio_obs_diff": 0.0,
+      "initial_loss": 0.10047002881765366,
+      "learning_rate": 0.003,
+      "loss_decreased": true,
+      "loss_delta": -0.012963257730007172,
+      "loss_history": [
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 0.0,
+          "step": 0,
+          "total_loss": 0.10047002881765366,
+          "weighted_read_nll": 0.10047002881765366
+        },
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 4.084077787069873e-08,
+          "step": 1,
+          "total_loss": 0.09957629442214966,
+          "weighted_read_nll": 0.09957625716924667
+        },
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 1.7088724746372463e-07,
+          "step": 2,
+          "total_loss": 0.09831499308347702,
+          "weighted_read_nll": 0.09831482172012329
+        },
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 4.032535230180656e-07,
+          "step": 3,
+          "total_loss": 0.09635990113019943,
+          "weighted_read_nll": 0.0963594987988472
+        },
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 7.563647841379861e-07,
+          "step": 4,
+          "total_loss": 0.0936415046453476,
+          "weighted_read_nll": 0.09364074468612671
+        },
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 1.2363422001726576e-06,
+          "step": 5,
+          "total_loss": 0.09078877419233322,
+          "weighted_read_nll": 0.09078753739595413
+        },
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 1.8287174725628574e-06,
+          "step": 6,
+          "total_loss": 0.0895719975233078,
+          "weighted_read_nll": 0.08957017213106155
+        },
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 2.4933272015914554e-06,
+          "step": 7,
+          "total_loss": 0.08901949971914291,
+          "weighted_read_nll": 0.08901700377464294
+        },
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 3.1974886951502413e-06,
+          "step": 8,
+          "total_loss": 0.08830590546131134,
+          "weighted_read_nll": 0.08830270916223526
+        },
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 3.9097376429708675e-06,
+          "step": 9,
+          "total_loss": 0.08937264233827591,
+          "weighted_read_nll": 0.08936873078346252
+        },
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 4.7414860091521405e-06,
+          "step": 10,
+          "total_loss": 0.08805849403142929,
+          "weighted_read_nll": 0.08805375546216965
+        },
+        {
+          "contrast_loss": 0.0,
+          "nuisance_penalty": 5.5096816140576266e-06,
+          "step": 11,
+          "total_loss": 0.08802634477615356,
+          "weighted_read_nll": 0.08802083879709244
+        }
+      ],
+      "mps_available": true,
+      "n_contrast_pairs": 0,
+      "n_control_samples": 30,
+      "n_identifiable_genes": 11,
+      "n_samples": 48,
+      "n_treated_samples": 18,
+      "n_zero_weighted_genes": 37,
+      "parameter_group_updates": {
+        "cis_trunk": {
+          "l2_delta": 3.2933903830717464,
+          "max_abs_delta": 0.03639717772603035,
+          "n_tensors": 79,
+          "n_updated_tensors": 78,
+          "updated": true
+        },
+        "heads": {
+          "l2_delta": 1.7092346867835662,
+          "max_abs_delta": 0.034872723277658224,
+          "n_tensors": 19,
+          "n_updated_tensors": 15,
+          "updated": true
+        },
+        "nuisance_head": {
+          "l2_delta": 0.2819903884082428,
+          "max_abs_delta": 0.03527558222413063,
+          "n_tensors": 5,
+          "n_updated_tensors": 4,
+          "updated": true
+        },
+        "trans_backbone": {
+          "l2_delta": 0.5782420739469216,
+          "max_abs_delta": 0.03184513747692108,
+          "n_tensors": 11,
+          "n_updated_tensors": 11,
+          "updated": true
+        }
+      },
+      "post_train_float64_mode_b_swap_max_err": 0.0,
+      "post_train_float64_mode_b_swap_passed": true,
+      "steps": 12,
+      "trainable_parameter_count": 53130,
+      "trans_frozen_parameter_count": 5376,
+      "trans_trainable_parameter_count": 1792,
+      "treated_max_abs_z_trans": 1.7863495349884033
+    },
+    "torch_version": "2.14.1"
+  },
+  "updated_utc": "2026-12-05T01:10:27Z"
+}

@@ -1,0 +1,18 @@
+# Stage 1R Tokenizer v2 configuration (`M11-T3`, `D038`).
+# Matches `read2iso.stage1r.tokenizer_v2` defaults and `M11-C3` acceptance gates.
+
+[isomatch]
+end_tolerance_nt = 50
+
+[mode_b]
+min_supporting_reads = 5
+min_supporting_replicates = 2
+require_canonical_motif = true
+reject_artifacts = true
+max_swap_equivariance_err = 1e-15
+
+[identifiability]
+rank_rtol = 1e-10
+kappa_warn_threshold = 100.0
+kappa_unidentifiable_threshold = 1000000.0
+collinearity_cos_threshold = 0.995

@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "read2iso"
+version = "1.0.0"
+description = "read2iso-Cell: Causal, biophysically grounded RNA isoform dynamics from sequencing reads to therapeutic design"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Dongkun Lee" }]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "torch",
+    "torchdiffeq",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+gpu = [
+    "transformers",
+    "peft",
+    "accelerate",
+    "safetensors",
+]
+
+[project.urls]
+Homepage = "https://dkunlee.github.io/read2iso-report/"
+Repository = "https://github.com/DKunLee/Read2Isoform"
+Report = "https://dkunlee.github.io/read2iso-report/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+extend-exclude = ["data", "results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]

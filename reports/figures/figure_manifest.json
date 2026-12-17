@@ -1,0 +1,117 @@
+{
+  "deterministic_svg_hashsalt": "read2iso-m10-v1",
+  "figures": [
+    {
+      "caption": "Part I single-touch evaluation across 5 cells and 5 frozen methods. Primary verdicts: H1=supported, H2=comparable, H3=inconclusive, H4=supported.",
+      "figure_id": "fig01_part1_m5_test_verdicts",
+      "png_path": "reports/figures/fig01_part1_m5_test_verdicts.png",
+      "png_sha256": "f4fa5d367ca31a76b4e9fe435afce02e581ba65b3bf7afab73d2ea95e6186242",
+      "source_files": [
+        "reports/m10-part1-m5-verdicts.tsv",
+        "reports/m10-part1-m5-cell-summary.tsv",
+        "results/m10/part1_m5_test/part1_verdict_report.json"
+      ],
+      "source_sha256": {
+        "reports/m10-part1-m5-cell-summary.tsv": "ef0ae240c73162ed3fbfd5e6e42c769a237824f38a037830c9c16aecb06d9b95",
+        "reports/m10-part1-m5-verdicts.tsv": "60a19bc69f7dff21416d84963a64eb427d7d93b825100b5deefce166cf9868db",
+        "results/m10/part1_m5_test/part1_verdict_report.json": "704153b60148407b5b90b6ba2ffd622a95be2c0b2ebb66521cbff9a8fdce5cce"
+      },
+      "svg_path": "reports/figures/fig01_part1_m5_test_verdicts.svg",
+      "svg_sha256": "b921b11018e62f21cb97d1dfa25deef76a47f452584a6c9ab023a43a3822626e",
+      "title": "Part I Post-Freeze M05 Test Verdicts and Per-Cell Accuracy"
+    },
+    {
+      "caption": "Paired Layer A Gap Closed comparing Dev CV against held-out confirmation. Primary locked SeqCoordODE_tier0b_lean combined gap closed: Dev 28.97%, Confirmation 31.39%.",
+      "figure_id": "fig02_part2_layera_dev_vs_conf",
+      "png_path": "reports/figures/fig02_part2_layera_dev_vs_conf.png",
+      "png_sha256": "fb1202ba8acbb300dd245e6cc91efde792d753ccde4b0dacd75b54379f08f4e8",
+      "source_files": [
+        "reports/m10-part2-layer-a-confirmation.tsv",
+        "reports/m9-tier0b-lean-cv.tsv"
+      ],
+      "source_sha256": {
+        "reports/m10-part2-layer-a-confirmation.tsv": "dff338ff9caf5cf425d64cd4907b981ef6a37ce3626b8fe282d0b6259b700e55",
+        "reports/m9-tier0b-lean-cv.tsv": "68f7f3a21030404da889026773c9809cbda066528888d94358fff598e823b063"
+      },
+      "svg_path": "reports/figures/fig02_part2_layera_dev_vs_conf.svg",
+      "svg_sha256": "597b57a357b6c8d37df7dab887aca08969a3c33a04e647e5eea6b94396cc5dd1",
+      "title": "Part II Layer A: Development CV vs. One-Shot Confirmation"
+    },
+    {
+      "caption": "Artifact vs. Isoform UNK share decomposition across horizons alongside Gate G4 (PASS) and 5-fold ensembled S3 hidden-isoform dropout recovery.",
+      "figure_id": "fig03_unk_decomposition_and_s3",
+      "png_path": "reports/figures/fig03_unk_decomposition_and_s3.png",
+      "png_sha256": "787a7e50e9be3e01c11e0ba4443d4e55799fd7b2f1f39657931d614a60b6e269",
+      "source_files": [
+        "reports/m10-part2-unk-decomposition.tsv",
+        "reports/m9-tier0b-lean-cv.tsv"
+      ],
+      "source_sha256": {
+        "reports/m10-part2-unk-decomposition.tsv": "99b96ed25081f47d3979671330ae7e90bbdb54dcba739f7041de58d5d229ebbb",
+        "reports/m9-tier0b-lean-cv.tsv": "68f7f3a21030404da889026773c9809cbda066528888d94358fff598e823b063"
+      },
+      "svg_path": "reports/figures/fig03_unk_decomposition_and_s3.svg",
+      "svg_sha256": "5b9f506f22473ee95ad7e5058b97b2b42becf3c73bea7fef7e82f2b700dd2691",
+      "title": "UNK Read-Share Decomposition and S3 Hidden-Isoform Recovery"
+    },
+    {
+      "caption": "5-day GSE245323 Dev CV vs. held-out confirmation across Test 1 (Day 2 interpolation), Test 2 (2D path constraint vs. B2-4day), and Test 3 (per-day finite-\u03ba lag; D006 TPM AE=0.1363).",
+      "figure_id": "fig04_fiveday_gse245323_dynamics",
+      "png_path": "reports/figures/fig04_fiveday_gse245323_dynamics.png",
+      "png_sha256": "aea76b1ac2aa9802702eaf7256456fa4dea29c5012e9293e865ada3deff54c7b",
+      "source_files": [
+        "reports/m10-part2-fiveday-confirmation.tsv",
+        "reports/m9-fiveday-day2-interp.tsv",
+        "reports/m9-fiveday-4horizon-cv.tsv"
+      ],
+      "source_sha256": {
+        "reports/m10-part2-fiveday-confirmation.tsv": "3d82c5579b684168994ce58443e690c4c494f88d611afe0c9539c27bf0d8a7b8",
+        "reports/m9-fiveday-4horizon-cv.tsv": "bb78824984ca5519775e59d41ef6490f14c35de7dc4ff14494571687e8a402aa",
+        "reports/m9-fiveday-day2-interp.tsv": "028b4b6f84933551a9ea669f85da265ba028142cc6d7bc94b6bc3f3fbf9c671d"
+      },
+      "svg_path": "reports/figures/fig04_fiveday_gse245323_dynamics.svg",
+      "svg_sha256": "fe3e0537a32eff004e64584564850e3e04d262624f9650a12a312e082393bf73",
+      "title": "5-Day GSE245323 Continuous-Time Dynamical Validation"
+    },
+    {
+      "caption": "Real ONT Layer B panel truncation accuracy, complete 2\u00d72 coordination trajectories (HNRNPD, ACTN4, HNRNPH3), and Phase-2 read-space domain reconciliation over zero-shot Layer A->B shift. Note: ENSG00000096746.17 is HGNC/Ensembl HNRNPH3 (pre-audit TSV display-label erratum: RRP12).",
+      "figure_id": "fig05_layerb_coordination_truncation",
+      "png_path": "reports/figures/fig05_layerb_coordination_truncation.png",
+      "png_sha256": "78bf16eeb11d7f8b5f00b223af7d6232670fb9e1f25f277de078de869bf8e579",
+      "source_files": [
+        "reports/m10-part2-layer-b-confirmation.tsv",
+        "reports/m10-part2-layer-b-2x2.tsv",
+        "reports/m9-layer-b-hnrnpd-actn4.tsv",
+        "reports/m9-layer-b-panel.tsv"
+      ],
+      "source_sha256": {
+        "reports/m10-part2-layer-b-2x2.tsv": "5b391370fb1c74609384cf6a6e72f9c080414e8e77f6ea755b7998d50135074f",
+        "reports/m10-part2-layer-b-confirmation.tsv": "0164aa271ca23ea39aaff000ece8efdd6b502d4f4fd93d2ab1fb003b5d3296b8",
+        "reports/m9-layer-b-hnrnpd-actn4.tsv": "155ed3409bd76676152fd5c927f768e61f56f6064dd56c1a90af78b163ecd0a7",
+        "reports/m9-layer-b-panel.tsv": "9485d4c7c435b774aad738d84221db498fe8da573c5f3a8fcac7f1281fc95646"
+      },
+      "svg_path": "reports/figures/fig05_layerb_coordination_truncation.svg",
+      "svg_sha256": "736641caac5b95cfa4f195d1d0e2ac9af76b79ef94b5d42e689d2a172b0b6c70",
+      "title": "Real 9-Sample Layer B Truncation, 2\u00d72 Coordination, and Phase-2 Rescue"
+    },
+    {
+      "caption": "Part I diagnostic suite across 5 trajectory families (gradual-crossing explicit), descriptive switch PR curve, outlier vs. ordinary sample error, and per-cell harm rate.",
+      "figure_id": "fig06_part1_pr_and_diagnostics",
+      "png_path": "reports/figures/fig06_part1_pr_and_diagnostics.png",
+      "png_sha256": "36ca9154a369c89347f8ab937df114660b26644360fad554392e28c65c214941",
+      "source_files": [
+        "reports/m10-part1-m5-diagnostics.tsv",
+        "reports/m10-part1-m5-cell-summary.tsv"
+      ],
+      "source_sha256": {
+        "reports/m10-part1-m5-cell-summary.tsv": "ef0ae240c73162ed3fbfd5e6e42c769a237824f38a037830c9c16aecb06d9b95",
+        "reports/m10-part1-m5-diagnostics.tsv": "5362c1b462320e10d7277b652f0763a2e94ceb9a3a515e5c8694b27fd374ccab"
+      },
+      "svg_path": "reports/figures/fig06_part1_pr_and_diagnostics.svg",
+      "svg_sha256": "e94c7b2c0ad99c5e26d0669c0900662e37878dd586f43a257135a5041ec7f619",
+      "title": "Part I Post-Freeze Diagnostics: PR Curve, Family AE, Outliers, and Harm Rate"
+    }
+  ],
+  "matplotlib_version": "3.11.2",
+  "schema_version": 1
+}

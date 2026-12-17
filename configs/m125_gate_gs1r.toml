@@ -1,0 +1,72 @@
+# Configuration for M12.5 Gate G-S1R Hierarchical Empirical-Bayes Calibration & Evaluation (M12.5-T2, D038/D040).
+
+[gate_gs1r]
+schema_version = "1.0.0"
+output_report = "reports/m125-gate-gs1r-report.json"
+output_calibrator = "data/m12_ingest/calibrators/m125_hierarchical_calibrator.json"
+manifest_path = "reports/m12-isoperturbbench-v1-manifest.json"
+seed = 20261204
+
+[thresholds]
+max_cross_platform_mae = 0.02
+max_em_collapses = 0
+max_monotone_violations = 0
+max_kkt_residual = 1e-10
+min_switch_j_recovery = 0.90
+require_100pct_identifiability_flagging = true
+max_leakage_violations = 0
+
+[hierarchical_capture]
+short_hinge_nt = 700.0
+long_hinge_nt = 4000.0
+ridge_lambda = 0.01
+eb_tau = 0.5
+min_expr_prop = 0.02
+min_gene_reads = 100.0
+log_eps = 0.001
+min_weight = 0.1
+max_weight = 10.0
+max_isoforms_per_gene = 25
+terminal_window_nt = 250
+polya_window_nt = 20
+polya_min_a_fraction = 0.75
+
+[regularized_em]
+prior_strength = 0.1
+damping = 0.8
+min_prob = 1e-8
+tol = 1e-11
+max_iter = 10000
+
+[switch_recovery]
+switch_threshold = 0.05
+pair_margin = 0.05
+schubert_consensus_delta = 0.10
+schubert_min_rep_delta = 0.05
+schubert_min_reads = 100
+schubert_max_reads = 5000
+
+[identifiability]
+kappa_warn_threshold = 100.0
+kappa_unidentifiable_threshold = 1000000.0
+
+[data_paths]
+compact_npz_dir = "data/m12_ingest/compact_npz"
+longbench_counts_dir = "data/m12_ingest/processed/longbench_counts"
+ref_fasta = "data/m12_ingest/refs/gencode_v44_spikeins.fa.gz"
+gencode_gtf = "data/m12_ingest/refs/gencode.v44.annotation.gtf.gz"
+xu_gtf = "data/m12_ingest/processed/xu2026/extracted/final_transcripts.gtf"
+gse245324_gff = "data/gse245324/GSE245324_ONT_annotation.gff.gz"
+sequins_tsv = "data/m12_ingest/refs/sequins/rnasequin_isoforms_2.4.tsv"
+train_cell_lines = ["H1975", "H211", "H2228", "H526", "HCC827"]
+heldout_cell_line = "H69"
+
+[synthetic_smoke]
+n_train_contexts = 5
+n_train_genes = 40
+n_eval_genes = 24
+n_unseen_genes = 6
+reads_per_eval_gene = 2500
+n_switch_controls = 24
+n_unidentifiable_controls = 4
+reads_per_switch_gene = 1200

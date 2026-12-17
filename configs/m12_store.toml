@@ -1,0 +1,864 @@
+# IsoPerturbBench v1 Store Registry Configuration (M12-T3, D037 + D038)
+# Derived from configs/m11_isoperturbbench.toml with verified M12 provenance fixes:
+# - CRISPore-seq cell context fixed to real MDA-MB-231 (PRJNA1369506: SRR36191939/SRR36191938/SRR36191941)
+# - NanoNASC-seq upgraded to PUBLIC_VERIFIED (PRJNA1103155, GSE269100, GSE268768, 10.5281/zenodo.12797949)
+# - Full M12 multi-platform cohorts (LongBench 8 cell lines + H1975/H69 3-way triplets,
+#   Schubert 3x E3 vs IsoB11 x PacBio Kinnex + ONT in test, Longcell Jurkat + SRR33369387,
+#   Xu 2026 Zenodo 16897791 + PXD069736, and local GSE245324 with D037 chr8/9/18 + 20 M02 reporting genes locked).
+
+schema_version = "1.0.0"
+store_root = "data/isoperturbbench_v1"
+output_manifest = "reports/m12-isoperturbbench-v1-manifest.json"
+shortlist_tsv = "reports/m2-shortlist.tsv"
+
+[policy]
+confirmation_chromosomes = ["chr8", "chr9", "chr18"]
+heldout_cell_contexts = [
+  "iPSC_iNeuron_FXS",
+  "K562_heldout",
+  "mouse_brain_spatial",
+]
+heldout_perturbations = [
+  "FMR1_KO",
+  "SRRM4_KD",
+  "TARDBP_KD",
+]
+heldout_moa_families = [
+  "FMRP_translation_splicing",
+  "TDP43_cryptic_exon",
+]
+val_fraction = 0.25
+seed = 20261202
+allow_training_on_eval_only_outputs = false
+
+# ---------------------------------------------------------------------------
+# 13 Verified IsoPerturbBench v1 Cohorts
+# ---------------------------------------------------------------------------
+
+[[datasets]]
+cohort_id = "crispore_seq"
+title = "Transcriptome-wide profiling of alternative splicing regulators with CRISPore-seq"
+citation_id = "10.1101/2025.11.25.690515 (PMID:41394743)"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["PRJNA1369506", "SRR36191939", "SRR36191938", "SRR36191941"]
+repository = "NCBI BioProject / SRA"
+platforms = ["ONT_CDNA"]
+modalities = ["sc_lr_rna", "crispr_perturb"]
+organism = "Homo sapiens"
+n_samples = 16
+n_perturbations = 15
+license_note = "Open academic BioProject deposition (bioRxiv preprint, CC-BY)"
+provenance_url = "https://doi.org/10.1101/2025.11.25.690515"
+notes = "Single-cell long-read CRISPR perturbation screen in MDA-MB-231 cells targeting 15 RNA-binding proteins (PRJNA1369506: SRR36191939, SRR36191938, solo SRR36191941)."
+
+[[datasets]]
+cohort_id = "longcell"
+title = "Single cell and spatial alternative splicing analysis with Nanopore long read sequencing (Longcell)"
+citation_id = "10.1038/s41467-025-60902-2 (PMID:40683866)"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["GSE295932", "10.5281/zenodo.15320816", "SRR33369387"]
+repository = "NCBI GEO / SRA / Zenodo"
+platforms = ["ONT_CDNA", "PACBIO_ISOSEQ"]
+modalities = ["sc_lr_rna", "crispr_perturb", "spatial_lr_rna"]
+organism = "Homo sapiens"
+n_samples = 12
+n_perturbations = 9
+license_note = "Nature Communications Open Access (CC-BY 4.0); code MIT"
+provenance_url = "https://doi.org/10.1038/s41467-025-60902-2"
+notes = "Jurkat targeted ONT/PacBio benchmark (SRR33369387) and 9 splicing-factor CRISPR perturbations open in GSE295932 + Zenodo 10.5281/zenodo.15320816; auxiliary CRCLM clinical sample is separately dbGaP-controlled (phs001818.v4.p1) and excluded from open ingest."
+
+[[datasets]]
+cohort_id = "isoform_perturb_seq"
+title = "Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters in drug response"
+citation_id = "10.1093/nar/gkag118 (PMID:41728950)"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["E-MTAB-14567", "10.5281/zenodo.18275435"]
+repository = "EMBL-EBI BioStudies / ArrayExpress / Zenodo"
+platforms = ["ILLUMINA_SC", "ONT_CDNA"]
+modalities = ["sc_rna", "crispr_perturb", "drug_response"]
+organism = "Homo sapiens"
+n_samples = 24
+n_perturbations = 32
+license_note = "Nucleic Acids Research Open Access (CC-BY 4.0)"
+provenance_url = "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-14567"
+notes = "Raw single-cell sequencing open in E-MTAB-14567; analysis code archived on Zenodo 10.5281/zenodo.18275435."
+
+[[datasets]]
+cohort_id = "xu_2026_proteogenomic"
+title = "Long-read proteogenomic atlas of human neuronal differentiation reveals isoform diversity informing neurodevelopmental risk mechanisms"
+citation_id = "10.1038/s41467-026-76675-1 (PMID:42680762)"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["GSE310131", "GSE311240", "PXD069736", "10.5281/zenodo.16897791"]
+repository = "NCBI GEO / PRIDE ProteomeXchange / Zenodo"
+platforms = ["LC_MS_MS", "PACBIO_ISOSEQ"]
+modalities = ["bulk_lr_rna", "ms_proteomics", "time_course"]
+organism = "Homo sapiens"
+n_samples = 18
+n_perturbations = 0
+license_note = "Nature Communications Open Access (CC-BY 4.0)"
+provenance_url = "https://doi.org/10.1038/s41467-026-76675-1"
+notes = "iPSC cortical neuron differentiation atlas (182,371 isoforms; Zenodo 16897791) paired with PRIDE mass-spectrometry proteomics PXD069736."
+
+[[datasets]]
+cohort_id = "schubert_2026_ineurons"
+title = "Benchmarking long-read RNA-seq across modalities, methods, and sequencing depth in iNeurons"
+citation_id = "10.64898/2026.04.01.715783"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["E-MTAB-16791", "E-MTAB-16805", "ERP191112"]
+repository = "EMBL-EBI ArrayExpress / ENA"
+platforms = ["ILLUMINA_BULK", "ONT_CDNA", "PACBIO_KINNEX"]
+modalities = ["bulk_lr_rna", "sc_lr_rna", "isogenic_rescue"]
+organism = "Homo sapiens"
+n_samples = 24
+n_perturbations = 2
+license_note = "Open ArrayExpress raw sequencing; workflows MIT"
+provenance_url = "https://doi.org/10.64898/2026.04.01.715783"
+notes = "Fragile X (E3) vs isogenic FMR1 rescue (IsoB11) iNeurons across 3 biological replicates profiled on bulk (E-MTAB-16791 / ERP191112) and single-cell (E-MTAB-16805) Illumina, ONT, and PacBio Kinnex; held out strictly in test."
+
+[[datasets]]
+cohort_id = "longbench"
+title = "Benchmarking long-read RNA-sequencing technologies with LongBench: a cross-platform reference dataset profiling cancer cell lines"
+citation_id = "10.1101/2025.09.11.675724"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["GSE303762", "aws-open-data:longbench"]
+repository = "NCBI GEO / AWS Open Data Registry"
+platforms = ["ILLUMINA_BULK", "ONT_CDNA", "ONT_DRNA", "PACBIO_KINNEX"]
+modalities = ["bulk_lr_rna", "sc_lr_rna", "cross_platform_benchmark"]
+organism = "Homo sapiens"
+n_samples = 32
+n_perturbations = 0
+license_note = "Open GEO + AWS Open Data Registry (CC-BY 4.0)"
+provenance_url = "https://registry.opendata.aws/longbench"
+notes = "Cross-platform reference dataset across 8 lung cancer cell lines (H1975, H69, H211, H526, H146, HCC827, SHP77, H2228) including H1975 and H69 3-way ONT cDNA / ONT dRNA / PacBio Kinnex triplets."
+
+[[datasets]]
+cohort_id = "sg_nex"
+title = "Singapore Nanopore Expression (SG-NEx) & RNA processing bias benchmark (Aharon & Oshlack 2026)"
+citation_id = "10.64898/2026.11.03.764063"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["PRJEB40872", "PRJEB44348", "aws-open-data:sgnex"]
+repository = "EMBL-EBI ENA / AWS Open Data Registry"
+platforms = ["ONT_CDNA", "ONT_DIRECT_CDNA", "ONT_DRNA"]
+modalities = ["bulk_lr_rna", "artifact_benchmark"]
+organism = "Homo sapiens"
+n_samples = 36
+n_perturbations = 0
+license_note = "Open ENA + AWS Open Data Registry (CC-BY 4.0)"
+provenance_url = "https://registry.opendata.aws/sgnex"
+notes = "Multi-protocol ONT (dRNA, direct cDNA, PCR cDNA) across human cancer cell lines used for RT/PCR artifact benchmarking."
+
+[[datasets]]
+cohort_id = "encode4_lr"
+title = "ENCODE4 Human Long-Read RNA-seq Transcriptome Atlas"
+citation_id = "ENCODE4:ENCSR957LMA"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["ENCSR957LMA"]
+repository = "ENCODE Portal"
+platforms = ["PACBIO_ISOSEQ"]
+modalities = ["bulk_lr_rna", "tissue_atlas"]
+organism = "Homo sapiens"
+n_samples = 264
+n_perturbations = 0
+license_note = "ENCODE Open Data Release Policy (public unrestricted)"
+provenance_url = "https://www.encodeproject.org/experiments/ENCSR957LMA/"
+notes = "ENCODE4 PacBio Iso-Seq human tissue and cell line transcriptome collection."
+
+[[datasets]]
+cohort_id = "kgp1000_isomatch"
+title = "1000 Genomes ONT Direct RNA-seq & IsoMatch Population-Scale Transcript Integration"
+citation_id = "10.64898/2026.10.09.758114 (PMID:42999141)"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["PRJEB76585"]
+repository = "EMBL-EBI ENA / IGSR"
+platforms = ["ONT_DRNA"]
+modalities = ["bulk_lr_rna", "population_cis"]
+organism = "Homo sapiens"
+n_samples = 48
+n_perturbations = 0
+license_note = "Open IGSR / 1000 Genomes Data Policy; IsoMatch MIT"
+provenance_url = "https://doi.org/10.64898/2026.10.09.758114"
+notes = "1000 Genomes lymphoblastoid cell line ONT direct poly(A) RNA-seq (PRJEB76585) harmonized under IsoMatch intron-chain provenance."
+
+[[datasets]]
+cohort_id = "mantri_2026_atlas"
+title = "Single-cell splice isoform usage reveals distinct axes of cellular identity and senescence"
+citation_id = "10.64898/2026.09.11.748700"
+access_status = "CONTROLLED_ACCESS"
+accessions = []
+repository = "AWS S3 (DTA-gated upon publication) / CELLxGENE"
+platforms = ["ONT_CDNA", "PACBIO_ISOSEQ"]
+modalities = ["sc_lr_rna", "tissue_atlas"]
+organism = "Homo sapiens"
+n_samples = 26
+n_perturbations = 0
+license_note = "Controlled-access raw donor reads (Data Transfer Agreement required)"
+provenance_url = "https://doi.org/10.64898/2026.09.11.748700"
+notes = "Raw donor long-read sequencing requires a Data Transfer Agreement (DTA) to protect donor genetic privacy per bioRxiv Data Availability statement; public AWS S3 release planned upon formal publication."
+
+[[datasets]]
+cohort_id = "spl_iso_seq2"
+title = "Spatial isoform sequencing at single-cell resolution reveals cell-type-specific spatial isoform variability (Spl-ISO-Seq2)"
+citation_id = "10.1038/s41592-026-03211-w"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["PRJNA1282707"]
+repository = "NCBI BioProject / SRA"
+platforms = ["ONT_CDNA", "PACBIO_ISOSEQ"]
+modalities = ["spatial_lr_rna", "sc_lr_rna"]
+organism = "Mus musculus"
+n_samples = 8
+n_perturbations = 0
+license_note = "Nature Methods Open BioProject deposition"
+provenance_url = "https://doi.org/10.1038/s41592-026-03211-w"
+notes = "Single-cell resolution spatial isoform sequencing across brain cell types archived under PRJNA1282707."
+
+[[datasets]]
+cohort_id = "nanonasc_seq"
+title = "Single-cell full-length nascent RNA-seq reveals allele, isoform and strand dynamics (NanoNASC-seq)"
+citation_id = "10.1038/s41589-026-02407-7 (PMID:43113783)"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["PRJNA1103155", "GSE269100", "GSE268768", "10.5281/zenodo.12797949"]
+repository = "NCBI BioProject / GEO / Zenodo"
+platforms = ["ONT_CDNA"]
+modalities = ["sc_lr_rna", "nascent_4su_kinetics"]
+organism = "Homo sapiens"
+n_samples = 6
+n_perturbations = 0
+license_note = "Nature Chemical Biology Open Access; public BioProject/GEO + Zenodo 10.5281/zenodo.12797949"
+provenance_url = "https://doi.org/10.1038/s41589-026-02407-7"
+notes = "Publicly verified nascent 4sU full-length single-cell long-read RNA-seq cohorts under PRJNA1103155, GSE269100, GSE268768, and Zenodo 10.5281/zenodo.12797949."
+
+[[datasets]]
+cohort_id = "gse245324_local"
+title = "Uncovering the dynamics and consequences of RNA isoform changes during neuronal differentiation (GSE245324)"
+citation_id = "10.1038/s44320-024-00039-4"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["GSE245324", "GSE245323"]
+repository = "NCBI GEO / SRA"
+platforms = ["ONT_CDNA"]
+modalities = ["bulk_lr_rna", "time_course"]
+organism = "Homo sapiens"
+n_samples = 9
+n_perturbations = 0
+license_note = "Molecular Systems Biology Open Access (CC-BY 4.0); local M01-M10 anchor"
+provenance_url = "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245324"
+notes = "Local M01-M10 regression anchor: 9 ONT neuronal differentiation samples (Days 0, 3, 5) plus 5-day companion series GSE245323."
+
+# ---------------------------------------------------------------------------
+# Multi-Cohort M12 IsoPerturbBench v1 Sample Index (Zero Leak Columns)
+# ---------------------------------------------------------------------------
+
+# --- CRISPore-seq (PRJNA1369506, MDA-MB-231: SRR36191939, SRR36191938, SRR36191941) ---
+
+[[samples]]
+sample_id = "crispore_mdamb231_srr36191939_ptbp1_kd"
+cohort_id = "crispore_seq"
+cell_context = "MDA-MB-231"
+perturbation_id = "PTBP1_KD"
+moa_family = "HNRNP_repressor"
+platform = "ONT_CDNA"
+chromosomes = ["chr1", "chr19"]
+gene_ids = ["ENSG00000011304.20"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content", "sra_run"]
+
+[[samples]]
+sample_id = "crispore_mdamb231_srr36191939_hnrnpc_kd"
+cohort_id = "crispore_seq"
+cell_context = "MDA-MB-231"
+perturbation_id = "HNRNPC_KD"
+moa_family = "HNRNP_repressor"
+platform = "ONT_CDNA"
+chromosomes = ["chr14"]
+gene_ids = ["ENSG00000092199.18"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content", "sra_run"]
+
+[[samples]]
+sample_id = "crispore_mdamb231_srr36191938_rbfox2_kd"
+cohort_id = "crispore_seq"
+cell_context = "MDA-MB-231"
+perturbation_id = "RBFOX2_KD"
+moa_family = "RBFOX_enhancer"
+platform = "ONT_CDNA"
+chromosomes = ["chr22"]
+gene_ids = ["ENSG00000100320.24"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content", "sra_run"]
+
+[[samples]]
+sample_id = "crispore_mdamb231_srr36191938_sf3b1_kd"
+cohort_id = "crispore_seq"
+cell_context = "MDA-MB-231"
+perturbation_id = "SF3B1_KD"
+moa_family = "U2_spliceosome"
+platform = "ONT_CDNA"
+chromosomes = ["chr2"]
+gene_ids = ["ENSG00000115524.16"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content", "sra_run"]
+
+[[samples]]
+sample_id = "crispore_mdamb231_srr36191941_srsf1_kd"
+cohort_id = "crispore_seq"
+cell_context = "MDA-MB-231"
+perturbation_id = "SRSF1_KD"
+moa_family = "SR_protein"
+platform = "ONT_CDNA"
+chromosomes = ["chr17"]
+gene_ids = ["ENSG00000136450.13"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content", "sra_run"]
+
+[[samples]]
+sample_id = "crispore_mdamb231_srr36191941_ntc"
+cohort_id = "crispore_seq"
+cell_context = "MDA-MB-231"
+perturbation_id = "NTC"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr1", "chr2"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content", "sra_run"]
+
+[[samples]]
+sample_id = "crispore_mdamb231_srr36191939_tardbp_kd"
+cohort_id = "crispore_seq"
+cell_context = "MDA-MB-231"
+perturbation_id = "TARDBP_KD"
+moa_family = "TDP43_cryptic_exon"
+platform = "ONT_CDNA"
+chromosomes = ["chr1", "chr19"]
+gene_ids = ["ENSG00000120948.18", "ENSG00000130477.15"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content", "sra_run"]
+
+# --- LongBench (GSE303762: 8 cell lines + H1975 & H69 3-way triplets) ---
+
+[[samples]]
+sample_id = "longbench_h1975_ont_cdna"
+cohort_id = "longbench"
+cell_context = "H1975"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr1", "chr2"]
+gene_ids = ["ENSG00000146648.19"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+[[samples]]
+sample_id = "longbench_h1975_ont_drna"
+cohort_id = "longbench"
+cell_context = "H1975"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_DRNA"
+chromosomes = ["chr1", "chr2"]
+gene_ids = ["ENSG00000146648.19"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+[[samples]]
+sample_id = "longbench_h1975_pacbio_kinnex"
+cohort_id = "longbench"
+cell_context = "H1975"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "PACBIO_KINNEX"
+chromosomes = ["chr1", "chr2"]
+gene_ids = ["ENSG00000146648.19"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+[[samples]]
+sample_id = "longbench_h69_ont_cdna"
+cohort_id = "longbench"
+cell_context = "H69"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr1", "chr2"]
+gene_ids = ["ENSG00000146648.19"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+[[samples]]
+sample_id = "longbench_h69_ont_drna"
+cohort_id = "longbench"
+cell_context = "H69"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_DRNA"
+chromosomes = ["chr1", "chr2"]
+gene_ids = ["ENSG00000146648.19"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+[[samples]]
+sample_id = "longbench_h69_pacbio_kinnex"
+cohort_id = "longbench"
+cell_context = "H69"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "PACBIO_KINNEX"
+chromosomes = ["chr1", "chr2"]
+gene_ids = ["ENSG00000146648.19"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+[[samples]]
+sample_id = "longbench_h211_ont_cdna"
+cohort_id = "longbench"
+cell_context = "H211"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr3", "chr4"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+[[samples]]
+sample_id = "longbench_h526_ont_cdna"
+cohort_id = "longbench"
+cell_context = "H526"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr3", "chr4"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+[[samples]]
+sample_id = "longbench_h146_ont_cdna"
+cohort_id = "longbench"
+cell_context = "H146"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr5", "chr6"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+[[samples]]
+sample_id = "longbench_hcc827_ont_cdna"
+cohort_id = "longbench"
+cell_context = "HCC827"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr7"]
+gene_ids = ["ENSG00000146648.19"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+[[samples]]
+sample_id = "longbench_shp77_ont_cdna"
+cohort_id = "longbench"
+cell_context = "SHP77"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr10", "chr11"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+[[samples]]
+sample_id = "longbench_h2228_ont_cdna"
+cohort_id = "longbench"
+cell_context = "H2228"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr12", "chr15"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "gc_content"]
+
+# --- Schubert et al. 2026 (E-MTAB-16791 / ERP191112: 3 reps E3 vs IsoB11 x PacBio Kinnex + ONT in test) ---
+
+[[samples]]
+sample_id = "schubert_e3_rep1_pacbio_kinnex"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_KO"
+moa_family = "FMRP_translation_splicing"
+platform = "PACBIO_KINNEX"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+[[samples]]
+sample_id = "schubert_e3_rep2_pacbio_kinnex"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_KO"
+moa_family = "FMRP_translation_splicing"
+platform = "PACBIO_KINNEX"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+[[samples]]
+sample_id = "schubert_e3_rep3_pacbio_kinnex"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_KO"
+moa_family = "FMRP_translation_splicing"
+platform = "PACBIO_KINNEX"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+[[samples]]
+sample_id = "schubert_e3_rep1_ont_cdna"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_KO"
+moa_family = "FMRP_translation_splicing"
+platform = "ONT_CDNA"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+[[samples]]
+sample_id = "schubert_e3_rep2_ont_cdna"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_KO"
+moa_family = "FMRP_translation_splicing"
+platform = "ONT_CDNA"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+[[samples]]
+sample_id = "schubert_e3_rep3_ont_cdna"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_KO"
+moa_family = "FMRP_translation_splicing"
+platform = "ONT_CDNA"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+[[samples]]
+sample_id = "schubert_isob11_rep1_pacbio_kinnex"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_RESCUE"
+moa_family = "FMRP_translation_splicing"
+platform = "PACBIO_KINNEX"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+[[samples]]
+sample_id = "schubert_isob11_rep2_pacbio_kinnex"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_RESCUE"
+moa_family = "FMRP_translation_splicing"
+platform = "PACBIO_KINNEX"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+[[samples]]
+sample_id = "schubert_isob11_rep3_pacbio_kinnex"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_RESCUE"
+moa_family = "FMRP_translation_splicing"
+platform = "PACBIO_KINNEX"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+[[samples]]
+sample_id = "schubert_isob11_rep1_ont_cdna"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_RESCUE"
+moa_family = "FMRP_translation_splicing"
+platform = "ONT_CDNA"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+[[samples]]
+sample_id = "schubert_isob11_rep2_ont_cdna"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_RESCUE"
+moa_family = "FMRP_translation_splicing"
+platform = "ONT_CDNA"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+[[samples]]
+sample_id = "schubert_isob11_rep3_ont_cdna"
+cohort_id = "schubert_2026_ineurons"
+cell_context = "iPSC_iNeuron_FXS"
+perturbation_id = "FMR1_RESCUE"
+moa_family = "FMRP_translation_splicing"
+platform = "ONT_CDNA"
+chromosomes = ["chrX"]
+gene_ids = ["ENSG00000102081.14"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "replicate"]
+
+# --- Longcell (GSE295932: Jurkat + SRR33369387) ---
+
+[[samples]]
+sample_id = "longcell_jurkat_u2af1_kd"
+cohort_id = "longcell"
+cell_context = "Jurkat"
+perturbation_id = "U2AF1_KD"
+moa_family = "U2_spliceosome"
+platform = "ONT_CDNA"
+chromosomes = ["chr21"]
+gene_ids = ["ENSG00000160201.12"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median"]
+
+[[samples]]
+sample_id = "longcell_jurkat_srsf2_kd"
+cohort_id = "longcell"
+cell_context = "Jurkat"
+perturbation_id = "SRSF2_KD"
+moa_family = "SR_protein"
+platform = "ONT_CDNA"
+chromosomes = ["chr17"]
+gene_ids = ["ENSG00000161547.17"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median"]
+
+[[samples]]
+sample_id = "longcell_jurkat_ntc"
+cohort_id = "longcell"
+cell_context = "Jurkat"
+perturbation_id = "NTC"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr1"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median"]
+
+[[samples]]
+sample_id = "longcell_jurkat_srr33369387"
+cohort_id = "longcell"
+cell_context = "Jurkat"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr1", "chr2"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "sra_run"]
+
+# --- Xu et al. 2026 (Zenodo 16897791 + PRIDE PXD069736) ---
+
+[[samples]]
+sample_id = "xu2026_cortical_d14_pacbio"
+cohort_id = "xu_2026_proteogenomic"
+cell_context = "iPSC_cortical_neuron"
+perturbation_id = "MATURATION_D14"
+moa_family = "neuronal_differentiation"
+platform = "PACBIO_ISOSEQ"
+chromosomes = ["chr5", "chr6"]
+gene_ids = ["ENSG00000150991.15"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median"]
+
+[[samples]]
+sample_id = "xu2026_zenodo16897791_catalog"
+cohort_id = "xu_2026_proteogenomic"
+cell_context = "iPSC_cortical_neuron"
+perturbation_id = "MATURATION_D14"
+moa_family = "neuronal_differentiation"
+platform = "PACBIO_ISOSEQ"
+chromosomes = ["chr5", "chr6"]
+gene_ids = ["ENSG00000150991.15"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "read_length_median", "zenodo_record"]
+
+[[samples]]
+sample_id = "xu2026_pxd069736_proteomics"
+cohort_id = "xu_2026_proteogenomic"
+cell_context = "iPSC_cortical_neuron"
+perturbation_id = "MATURATION_D14"
+moa_family = "neuronal_differentiation"
+platform = "LC_MS_MS"
+chromosomes = ["chr5", "chr6"]
+gene_ids = ["ENSG00000150991.15"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "pride_accession"]
+
+# --- NanoNASC-seq (PUBLIC_VERIFIED: PRJNA1103155, GSE269100, GSE268768, 10.5281/zenodo.12797949) ---
+
+[[samples]]
+sample_id = "nanonasc_k562_4su_gse269100"
+cohort_id = "nanonasc_seq"
+cell_context = "K562_nascent"
+perturbation_id = "NASCENT_4SU"
+moa_family = "nascent_transcription"
+platform = "ONT_CDNA"
+chromosomes = ["chr1", "chr2"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "geo_accession"]
+
+[[samples]]
+sample_id = "nanonasc_hepg2_4su_gse268768"
+cohort_id = "nanonasc_seq"
+cell_context = "HepG2_nascent"
+perturbation_id = "NASCENT_4SU"
+moa_family = "nascent_transcription"
+platform = "ONT_CDNA"
+chromosomes = ["chr3", "chr4"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median", "geo_accession"]
+
+# --- Additional Multi-Cohort Reference & Held-Out Samples ---
+
+[[samples]]
+sample_id = "isoform_perturb_k562_heldout"
+cohort_id = "isoform_perturb_seq"
+cell_context = "K562_heldout"
+perturbation_id = "PROMOTER_ALT_1"
+moa_family = "alternative_promoter"
+platform = "ONT_CDNA"
+chromosomes = ["chr7"]
+gene_ids = ["ENSG00000146648.19"]
+is_control = false
+metadata_columns = ["cell_context", "platform"]
+
+[[samples]]
+sample_id = "sgnex_a549_ont_drna"
+cohort_id = "sg_nex"
+cell_context = "A549"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_DRNA"
+chromosomes = ["chr3", "chr4"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median"]
+
+[[samples]]
+sample_id = "encode4_brain_pacbio"
+cohort_id = "encode4_lr"
+cell_context = "human_brain_cortex"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "PACBIO_ISOSEQ"
+chromosomes = ["chr10", "chr11"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median"]
+
+[[samples]]
+sample_id = "kgp1000_lcl_gm12878_drna"
+cohort_id = "kgp1000_isomatch"
+cell_context = "LCL_GM12878"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_DRNA"
+chromosomes = ["chr12", "chr15"]
+gene_ids = ["ENSG00000111640.15"]
+is_control = true
+metadata_columns = ["cell_context", "platform", "read_length_median"]
+
+[[samples]]
+sample_id = "splisoseq2_mouse_brain_spatial"
+cohort_id = "spl_iso_seq2"
+cell_context = "mouse_brain_spatial"
+perturbation_id = "BASELINE"
+moa_family = "control"
+platform = "ONT_CDNA"
+chromosomes = ["chr1"]
+gene_ids = ["ENSMUSG00000000001"]
+is_control = true
+metadata_columns = ["cell_context", "platform"]
+
+# --- Local GSE245324 Anchor & D037 Confirmation-Locked Partitions ---
+
+[[samples]]
+sample_id = "gse245324_d0_dev_chr1"
+cohort_id = "gse245324_local"
+cell_context = "iPSC_neuron_diff"
+perturbation_id = "NEURAL_DIFF_D0"
+moa_family = "neuronal_differentiation"
+platform = "ONT_CDNA"
+chromosomes = ["chr1", "chr2"]
+gene_ids = ["ENSG00000065978.19"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "day"]
+
+[[samples]]
+sample_id = "gse245324_conf_chr8"
+cohort_id = "gse245324_local"
+cell_context = "iPSC_neuron_diff"
+perturbation_id = "NEURAL_DIFF_D5"
+moa_family = "neuronal_differentiation"
+platform = "ONT_CDNA"
+chromosomes = ["chr8"]
+gene_ids = ["ENSG00000104365.14"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "day"]
+
+[[samples]]
+sample_id = "gse245324_conf_chr9"
+cohort_id = "gse245324_local"
+cell_context = "iPSC_neuron_diff"
+perturbation_id = "NEURAL_DIFF_D5"
+moa_family = "neuronal_differentiation"
+platform = "ONT_CDNA"
+chromosomes = ["9"]
+gene_ids = ["ENSG00000107164.15"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "day"]
+
+[[samples]]
+sample_id = "gse245324_conf_chr18"
+cohort_id = "gse245324_local"
+cell_context = "iPSC_neuron_diff"
+perturbation_id = "NEURAL_DIFF_D5"
+moa_family = "neuronal_differentiation"
+platform = "ONT_CDNA"
+chromosomes = ["chr18"]
+gene_ids = ["ENSG00000141646.14"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "day"]
+
+[[samples]]
+sample_id = "gse245324_conf_m02_reporting_gene"
+cohort_id = "gse245324_local"
+cell_context = "iPSC_neuron_diff"
+perturbation_id = "NEURAL_DIFF_D5"
+moa_family = "neuronal_differentiation"
+platform = "ONT_CDNA"
+chromosomes = ["chr1"]
+gene_ids = ["ENSG00000009307.16"]
+is_control = false
+metadata_columns = ["cell_context", "platform", "day"]

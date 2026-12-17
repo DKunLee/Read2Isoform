@@ -1,0 +1,282 @@
+{
+  "eval_mode": "single_touch_unblind",
+  "governance_audit": {
+    "allow_training_on_eval_only_outputs": false,
+    "ast_audit": {
+      "audited_files": [
+        "/Users/dklee/read2iso/src/read2iso/stage5/membrane_topology.py",
+        "/Users/dklee/read2iso/src/read2iso/stage5/cart_safety.py",
+        "/Users/dklee/read2iso/src/read2iso/stage5/eval_gs5b.py"
+      ],
+      "banned_tokens": [
+        "alphagenome",
+        "alphagenome_atlas",
+        "alphagenome_2",
+        "alphafold3",
+        "af3"
+      ],
+      "passed": true,
+      "violations": []
+    },
+    "benchmark_source_hash": "2ad00cd62c8846cc6cb91d603f8ab515bbb8d527f7d6793e197795b64a75dd36",
+    "circular_label_count": 0,
+    "d037_leak_count": 0,
+    "dev_union_overlap_count": 0,
+    "expected_benchmark_source_hash": "2ad00cd62c8846cc6cb91d603f8ab515bbb8d527f7d6793e197795b64a75dd36",
+    "expected_vault_seal_sha256": "62ec3706ff866e854119befb871d1450e5e3752cd665ab91c54254b4744b8a79",
+    "gse245324_local_touched": false,
+    "lean_r12_supported": true,
+    "passed": true,
+    "topology_permutation_audit": {
+      "max_abs_err_a_eff": 0.0,
+      "max_abs_err_d_sol": 0.0,
+      "max_abs_err_e_surf": 0.0,
+      "max_abs_err_r_hidden": 0.0,
+      "max_conservation_err": 0.0,
+      "n_permutations_tested": 64,
+      "passed": true
+    },
+    "vault_reads_count": 1,
+    "vault_seal_sha256": "62ec3706ff866e854119befb871d1450e5e3752cd665ab91c54254b4744b8a79"
+  },
+  "notes": [
+    "config_path=/Users/dklee/read2iso/configs/m18b_stage5b.toml",
+    "eval_mode=single_touch_unblind",
+    "vault_reads_count=1",
+    "lean_proof_checked=m18b_stage5b_topology.lean"
+  ],
+  "overall_status": "FAIL",
+  "safety_summary": {
+    "all_scalar_collapse_forbidden": true,
+    "mantri_2026_status": "UNRESOLVED / Controlled-Access",
+    "n_complete_cards": 25,
+    "n_gtex_vital_organ_flagged": 15,
+    "n_hpa_membrane_confirmed": 24,
+    "n_opentargets_liability_flagged": 7,
+    "n_targets_audited": 25,
+    "passed": true
+  },
+  "schema_version": 1,
+  "stratum_a": {
+    "abstention": {
+      "abstention_rate": 0.07142857142857142,
+      "accounting_exact": true,
+      "coverage": 0.9285714285714286,
+      "n_abstained": 1,
+      "n_abstained_gpi": 1,
+      "n_abstained_unknown": 0,
+      "n_modeled": 13,
+      "n_silent_zero_fills": 0,
+      "n_total": 14
+    },
+    "auroc_lifts": {
+      "gene_expr_only": {
+        "ci95_hi": 0.2200967353538114,
+        "ci95_lo": 0.007752106156879079,
+        "ci95_strictly_positive": true,
+        "comparator_name": "gene_expr_only",
+        "delta_point": 0.11395419912484608,
+        "n_bootstrap": 2000,
+        "n_clusters": 13
+      },
+      "shuffled_topology": {
+        "ci95_hi": 0.04485957396670432,
+        "ci95_lo": 0.001894681198926057,
+        "ci95_strictly_positive": true,
+        "comparator_name": "shuffled_topology",
+        "delta_point": 0.022277816582668843,
+        "n_bootstrap": 2000,
+        "n_clusters": 13
+      },
+      "unoriented_stage3": {
+        "ci95_hi": 0.015996469793609594,
+        "ci95_lo": -0.004318747249024353,
+        "ci95_strictly_positive": false,
+        "comparator_name": "unoriented_stage3",
+        "delta_point": 0.005570320117866388,
+        "n_bootstrap": 2000,
+        "n_clusters": 13
+      }
+    },
+    "circular_label_count": 0,
+    "d037_leak_count": 0,
+    "dev_union_overlap_count": 0,
+    "macro_eff_auroc_gene_expr": 0.39583980806656566,
+    "macro_eff_auroc_oriented": 0.5097940071914118,
+    "macro_eff_auroc_shuffled": 0.48751619060874296,
+    "macro_eff_auroc_unoriented_stage3": 0.5042236870735454,
+    "macro_eff_spearman_gene_expr": -0.2693637581636365,
+    "macro_eff_spearman_oriented": 0.01776018486040196,
+    "macro_eff_spearman_shuffled": -0.03192395257645897,
+    "macro_eff_spearman_unoriented_stage3": 0.016720709728179094,
+    "n_gene_disjoint_genes": 13,
+    "n_observations": 8140,
+    "passed": false,
+    "patient_transfer_diagnostic": {
+      "diagnostic_only": true,
+      "genes": [
+        "PTPRC",
+        "CD79B",
+        "TFRC",
+        "CD47",
+        "CD52"
+      ],
+      "macro_eff_auroc_oriented": 0.4959395908962063,
+      "macro_eff_spearman_oriented": 0.025002813368763303,
+      "n_observations": 2962
+    },
+    "spearman_lifts": {
+      "gene_expr_only": {
+        "ci95_hi": 0.4802292648847248,
+        "ci95_lo": 0.10430522412292166,
+        "ci95_strictly_positive": true,
+        "comparator_name": "gene_expr_only",
+        "delta_point": 0.28712394302403843,
+        "n_bootstrap": 2000,
+        "n_clusters": 13
+      },
+      "shuffled_topology": {
+        "ci95_hi": 0.09582961934985447,
+        "ci95_lo": 0.001774307085893598,
+        "ci95_strictly_positive": true,
+        "comparator_name": "shuffled_topology",
+        "delta_point": 0.049684137436860926,
+        "n_bootstrap": 2000,
+        "n_clusters": 13
+      },
+      "unoriented_stage3": {
+        "ci95_hi": 0.03710525162940054,
+        "ci95_lo": -0.03338815450547634,
+        "ci95_strictly_positive": false,
+        "comparator_name": "unoriented_stage3",
+        "delta_point": 0.0010394751322228642,
+        "n_bootstrap": 2000,
+        "n_clusters": 13
+      }
+    },
+    "stratum_label": "blind_gene_disjoint_GSE204845_MDS02B_MDS03"
+  },
+  "stratum_b": {
+    "abstention": {
+      "abstention_rate": 0.08333333333333333,
+      "accounting_exact": true,
+      "coverage": 0.9166666666666666,
+      "n_abstained": 1,
+      "n_abstained_gpi": 1,
+      "n_abstained_unknown": 0,
+      "n_modeled": 11,
+      "n_silent_zero_fills": 0,
+      "n_total": 12
+    },
+    "circular_label_count": 0,
+    "d037_leak_count": 0,
+    "dev_union_overlap_count": 0,
+    "dsol_auroc_lifts": {
+      "shuffled_topology": {
+        "ci95_hi": 0.7101943346508561,
+        "ci95_lo": 0.32535014005602236,
+        "ci95_strictly_positive": true,
+        "comparator_name": "shuffled_topology",
+        "delta_point": 0.5277777777777778,
+        "n_bootstrap": 2000,
+        "n_clusters": 11
+      },
+      "unoriented_stage3_tm_loss": {
+        "ci95_hi": 0.16666666666666663,
+        "ci95_lo": 0.02777777777777779,
+        "ci95_strictly_positive": true,
+        "comparator_name": "unoriented_stage3_tm_loss",
+        "delta_point": 0.09999999999999998,
+        "n_bootstrap": 2000,
+        "n_clusters": 11
+      }
+    },
+    "dsol_auroc_oriented": 1.0,
+    "dsol_auroc_shuffled": 0.4722222222222222,
+    "dsol_auroc_unoriented_tm_loss": 0.9,
+    "epitope_auroc_gene_expr": 0.5,
+    "epitope_auroc_lifts": {
+      "gene_expr_only": {
+        "ci95_hi": 0.5,
+        "ci95_lo": 0.5,
+        "ci95_strictly_positive": true,
+        "comparator_name": "gene_expr_only",
+        "delta_point": 0.5,
+        "n_bootstrap": 2000,
+        "n_clusters": 11
+      },
+      "shuffled_topology": {
+        "ci95_hi": 0.8951048951048951,
+        "ci95_lo": 0.39089572192513367,
+        "ci95_strictly_positive": true,
+        "comparator_name": "shuffled_topology",
+        "delta_point": 0.6616161616161615,
+        "n_bootstrap": 2000,
+        "n_clusters": 11
+      },
+      "unoriented_stage3": {
+        "ci95_hi": 0.21052631578947367,
+        "ci95_lo": 0.05882352941176472,
+        "ci95_strictly_positive": true,
+        "comparator_name": "unoriented_stage3",
+        "delta_point": 0.13888888888888884,
+        "n_bootstrap": 2000,
+        "n_clusters": 11
+      }
+    },
+    "epitope_auroc_oriented": 1.0,
+    "epitope_auroc_shuffled": 0.3383838383838384,
+    "epitope_auroc_unoriented_stage3": 0.8611111111111112,
+    "gpc3_abstained_gpi": true,
+    "n_gene_disjoint_targets": 12,
+    "n_modeled_targets": 11,
+    "passed": true,
+    "stratum_label": "blind_gene_disjoint_clinical_12targets"
+  },
+  "subgate_statuses": {
+    "G-S5B.1": "FAIL",
+    "G-S5B.2": "PASS",
+    "G-S5B.3": "PASS"
+  },
+  "test_receipt": {
+    "checkpoint_path": "/Users/dklee/read2iso/data/m18b_blind_vault/sealed_vault",
+    "checkpoint_sha256": "62ec3706ff866e854119befb871d1450e5e3752cd665ab91c54254b4744b8a79",
+    "confirmation_locked_touched": false,
+    "evaluated_utc": "2026-12-15T00:17:41Z",
+    "manifest_sha256": "51a8d0a5ce9d229d27bd4d23c9786486022c4caa3520f5ece9e2e8c4f5b321b5",
+    "receipt_sha256": "caaf4f74c9db1543746e3ce71d4ff9f705a0b02f4eb7b65f972bbbc915a1a5eb",
+    "schema_version": 1,
+    "test_gene_count": 25,
+    "test_sample_ids": [
+      "GSE204845_MDS02B",
+      "GSE204845_MDS03",
+      "STRATUM_B_12_CLINICAL_TARGETS"
+    ]
+  },
+  "unresolved_dimensions": [
+    {
+      "dimension": "mantri_2026_atlas",
+      "measured_metric": "single_cell_long_read_offtarget_atlas",
+      "mitigation_milestone": "M18C+",
+      "notes": "Mantri et al. 2026 human multi-tissue scLR atlas is controlled-access (DTA-gated); disaggregated public GTEx v10 (54 tissues) + HPA + OpenTargets CAR-T safety cards used with zero synthetic scLR imputation.",
+      "status": "UNRESOLVED",
+      "value": "UNRESOLVED / Controlled-Access"
+    },
+    {
+      "dimension": "track_5b2_u1_boltz2_glues",
+      "measured_metric": "u1_snrnp_bulged_a_ternary_docking_accuracy",
+      "mitigation_milestone": "M18C",
+      "notes": "Track 5B-2 (Boltz-2 U1 snRNP molecular glues) deferred to M18C under D051 after Spike 2 logged model_ceiling failure (mean_c_bulge=0.0000, 93.34% RNA-groove hallucination despite ipTM=0.8924); revisit with pocket-conditioned constraints and NMR-guided docking.",
+      "status": "UNRESOLVED",
+      "value": "DEFERRED to M18C (fr_m18b-u1-boltz2-ternary_9905faa3)"
+    },
+    {
+      "dimension": "m18a_cis_motif_occlusion_bridge",
+      "measured_metric": "retrospective_gs5a3_cis_motif_occlusion_bridge",
+      "mitigation_milestone": "M18C",
+      "notes": "Retrospective M18A G-S5A.3 cis-motif occlusion bridge deferred to M18C per D051 so Gate G-S5B remains 100% freshly blind.",
+      "status": "UNRESOLVED",
+      "value": "DEFERRED to M18C"
+    }
+  ]
+}

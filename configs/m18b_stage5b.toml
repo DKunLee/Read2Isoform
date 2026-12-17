@@ -1,0 +1,70 @@
+# Configuration for M18B Stage 5B Secondary (Track 5B-1):
+# CAR-T Oriented Membrane-Isoform Switches, Disaggregated Safety Cards,
+# & Dual-Stratum Blind Validation (`Gate G-S5B`, `M18B-T4`, `D037`/`D038`/`D045`/`D051`).
+
+[governance]
+allow_training_on_eval_only_outputs = false
+eval_only_blocked_models = ["alphagenome", "alphagenome_atlas", "alphagenome_2", "alphafold3", "af3"]
+expected_benchmark_source_hash = "2ad00cd62c8846cc6cb91d603f8ab515bbb8d527f7d6793e197795b64a75dd36"
+expected_vault_seal_sha256 = "62ec3706ff866e854119befb871d1450e5e3752cd665ab91c54254b4744b8a79"
+d037_excluded_chroms = ["chr8", "chr9", "chr18", "8", "9", "18"]
+dev_union_excluded_genes = [
+  "CD19", "CD22", "CD33", "CTLA4", "MSLN",
+  "PTPRC", "CD79B", "TFRC", "CD47", "CD52",
+]
+forbid_gse245324_local = true
+require_zero_circular_labels = true
+scalar_collapse_forbidden = true
+audited_stage5b_modules = [
+  "src/read2iso/stage5/membrane_topology.py",
+  "src/read2iso/stage5/cart_safety.py",
+  "src/read2iso/stage5/eval_gs5b.py",
+]
+
+[paths]
+dev_dir = "data/m18b_dev"
+vault_manifest_json = "data/m18b_blind_vault/vault_manifest.json"
+sealed_vault_dir = "data/m18b_blind_vault/sealed_vault"
+gencode_gtf_gz = "data/m12_ingest/refs/gencode.v44.annotation.gtf.gz"
+m2_shortlist_tsv = "reports/m2-shortlist.tsv"
+lean_proof_path = "proofs/m18b_stage5b_topology.lean"
+spike_cache_dir = ""
+
+[outputs]
+dev_preflight_report_path = "reports/m18b-gate-gs5b-dev-preflight.json"
+unblind_report_path = "reports/m18b-gate-gs5b-report.json"
+unblind_receipt_path = "reports/m18b-gate-gs5b-receipt.json"
+
+[topology]
+decoy_sink_beta = 1.0
+n_permutation_audit_trials = 64
+permutation_audit_seed = 20261214
+shuffle_seed = 20261214
+
+[safety]
+gtex_version = "GTEx_v10"
+expressed_tpm_cutoff = 1.0
+vital_organ_high_tpm_cutoff = 10.0
+
+[cohorts]
+dev_stratum_a_genes = ["PTPRC", "CD79B", "TFRC", "CD47", "CD52"]
+dev_stratum_b_genes = ["CD19", "CD22", "CD33", "CTLA4", "MSLN"]
+blind_stratum_a_genes = [
+  "CD14", "CD36", "CD37", "CD38", "CD69", "CD7", "CD81",
+  "CD84", "CD9", "CXCR4", "FLT3", "GP1BA", "ITGA2B", "ITGA6",
+]
+blind_stratum_b_genes = [
+  "CD276", "CD38", "CD44", "EGFR", "ERBB2", "FAS",
+  "GPC3", "GPRC5D", "MS4A1", "PDCD1", "ROR1", "TNFRSF17",
+]
+
+[gate_gs5b]
+min_stratum_a_genes = 12
+min_stratum_a_coverage = 0.70
+min_stratum_b_modeled_targets = 10
+min_stratum_b_epitope_auroc = 0.80
+min_stratum_b_dsol_auroc = 0.80
+require_gpc3_gpi_abstention = true
+max_permutation_err = 1e-12
+n_bootstrap = 2000
+seed = 20261214

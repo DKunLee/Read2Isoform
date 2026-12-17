@@ -1,0 +1,99 @@
+# Configuration for M16 Stage 4-A: NanoNASC-seq 4sU Synthesis vs. Decay Calibration,
+# Chronos 5'/3'-UTR Decay Validation, NMD/Exosome Refinement & Control-Only Cross-Context
+# Shift-Amplitude Scaling (`M16-T4`, `D037`/`D038`/`D045`/`D047`/`D048`).
+
+[governance]
+allow_training_on_eval_only_outputs = false
+eval_only_blocked_models = ["alphagenome", "alphagenome_atlas", "alphagenome_2", "alphafold3"]
+expected_benchmark_source_hash = "2ad00cd62c8846cc6cb91d603f8ab515bbb8d527f7d6793e197795b64a75dd36"
+include_nuisance_at_eval = false
+gse268768_provenance = "k562_actd_orthogonal"
+
+[raw_paths]
+nanonasc_rna_params_zip = "data/m16_stage4a/raw/nanonasc/RNA_Parameters.zip"
+nanonasc_pairwise_zip = "data/m16_stage4a/raw/nanonasc/Pairwise_RNA_Parameters.zip"
+gse268768_k562_actd_tsv_gz = "data/m16_stage4a/raw/nanonasc/GSE268768_Halflife_of_K562_genes.tsv.gz"
+chronos_tria_decay_csv = "data/m16_stage4a/raw/chronos/Tria-47x28K_decay_rates_by_sequence.csv"
+chronos_tria_dpcr_csv = "data/m16_stage4a/raw/chronos/Tria-47x28K_dPCR_normalized_mean_counts_by_sequence.csv"
+chronos_penta_counts_csv = "data/m16_stage4a/raw/chronos/Penta-47x27K_GEX_normalized_pooled_counts_by_sequence.csv"
+gencode_gtf_gz = "data/m12_ingest/refs/gencode.v44.annotation.gtf.gz"
+gencode_transcripts_fa_gz = "data/m12_ingest/refs/gencode.v44.transcripts.fa.gz"
+m2_shortlist_tsv = "reports/m2-shortlist.tsv"
+
+[m146_inputs]
+m146_config_path = "configs/m146_stage2d.toml"
+# CRITICAL: M14.6 Stage 2-D refined CellGemma trans embeddings (never the older M14.5 cache).
+refined_cellgemma_cache_path = "data/m146_stage2d/caches/cellgemma_stage2d_refined_trans_embeddings.npz"
+flashzoi_cache_path = "data/m145_stage2c/caches/flashzoi_cis_embeddings.npz"
+stage3_bundle_path = "data/m15_stage3/stage3_bundle.json"
+primary_checkpoint_path = "data/m146_stage2d/training/checkpoints/m146_isogemma_v2_full_best.pt"
+corpus_dir = "data/m146_stage2d/corpus"
+
+[outputs]
+kinetics_bundle_json = "data/m16_stage4a/kinetics_bundle.json"
+val_report_path = "data/m16_stage4a/eval/m16_val_preflight_report.json"
+test_report_path = "reports/m16-gate-gs4a-report.json"
+
+[bundle]
+max_tria_sequences = 15000
+max_penta_sequences = 12000
+min_total_reads = 10.0
+seed = 42
+
+[chronos_cnn]
+kmer_dim = 92
+channels = 64
+kernel_sizes = [5, 7, 9]
+hidden_dim = 128
+dropout = 0.25
+epochs = 25
+batch_size = 256
+lr = 1.5e-3
+weight_decay = 0.03
+n_seeds = 2
+seed = 100
+prefer_mps = true
+
+[residual_kinetic]
+hidden_dim = 96
+depth = 2
+dropout = 0.30
+epochs = 45
+batch_size = 256
+lr = 1.5e-3
+weight_decay = 0.06
+n_seeds = 3
+seed = 100
+
+[nmd_exosome]
+hidden_dim = 32
+dropout = 0.20
+epochs = 25
+lr = 3.0e-3
+weight_decay = 0.05
+seed = 42
+
+[amplitude]
+ref_context = "HepG2"
+hidden_dim = 32
+epochs = 40
+lr = 2.0e-3
+weight_decay = 0.05
+prior_lambda = 0.02
+gamma_min = 0.05
+gamma_max = 1.25
+seed = 42
+n_bootstrap = 2000
+swap_tol = 1e-12
+
+[gate_gs4a]
+min_nanonasc_spearman_3h = 0.70
+min_nanonasc_spearman_g2m = 0.70
+min_actd_spearman = 0.65
+min_chronos_tria_mean_spearman = 0.50
+min_chronos_tria_hepg2_spearman = 0.45
+min_chronos_penta_mean_spearman = 0.40
+max_path_violations = 0
+min_nmd_loro_all_acc = 0.75
+min_nmd_loro_core_nmd_acc = 0.80
+max_amplitude_swap_err = 1e-12

@@ -1,0 +1,279 @@
+# Configuration for M14.6 Stage 2-D Retrieval-Anchored IsoGemma-CisTrans v2 Rebuild,
+# Aligned Corpus & Transport Split, Local/Colab GPU Training, and Single-Touch Gate G-S2 v2
+# (`M14.6-T3`, `D037`/`D038`/`D040`/`D041`/`D042`/`D045`/`D046`).
+
+[governance]
+allow_training_on_eval_only_outputs = false
+trans_model_id = "google/cellgemma-e4b"
+cis_model_id = "johahi/flashzoi-replicate-0"
+eval_only_blocked_models = ["alphagenome", "alphagenome_atlas", "alphagenome_2", "alphafold3"]
+alphagenome_usage_policy = "EVAL_ONLY_NEVER_TRAIN"
+manifest_path = "reports/m12-isoperturbbench-v1-manifest.json"
+store_root = "data/isoperturbbench_v1"
+calibrator_path = "data/m12_ingest/calibrators/m125_hierarchical_calibrator.json"
+gtf_path = "data/m12_ingest/refs/gencode.v44.annotation.gtf.gz"
+fasta_path = "data/gse245324/ref/genome.fa"
+
+[inputs]
+# Cached local artifacts reused directly with zero redundant downloads.
+m145_encode_raw_dir = "data/m145_stage2c/encode_raw"
+m145_experiments_index_path = "data/m145_stage2c/encode_raw/experiments_index.json"
+m145_quant_tsvs_dir = "data/m145_stage2c/encode_raw/quant_tsvs"
+m145_corpus_dir = "data/m145_stage2c/corpus"
+flashzoi_cache_path = "data/m145_stage2c/caches/flashzoi_cis_embeddings.npz"
+cellgemma_cache_path = "data/m145_stage2c/caches/cellgemma_post_lora_trans_embeddings.npz"
+stage3_bundle_path = "data/m15_stage3/stage3_bundle.json"
+isoperturbbench_store_root = "data/isoperturbbench_v1"
+alphagenome_eval_cache = "data/m14_stage2b/alphagenome_eval_only_cache.json"
+
+[outputs]
+root_dir = "data/m146_stage2d"
+corpus_dir = "data/m146_stage2d/corpus"
+aligned_vocab_path = "data/m146_stage2d/corpus/aligned_vocab.json"
+kd_efficacy_path = "data/m146_stage2d/corpus/kd_efficacy.json"
+corpus_manifest_path = "data/m146_stage2d/corpus/corpus_manifest.json"
+training_dir = "data/m146_stage2d/training"
+primary_checkpoint_path = "data/m146_stage2d/training/checkpoints/m146_isogemma_v2_full_best.pt"
+marginal_checkpoint_path = "data/m146_stage2d/training/checkpoints/m146_isogemma_v2_marginal_j0_best.pt"
+lora_adapter_path = "data/m146_stage2d/training/adapters/m146_cellgemma_lora_adapter.pt"
+refined_cellgemma_cache_path = "data/m146_stage2d/caches/cellgemma_stage2d_refined_trans_embeddings.npz"
+train_summary_path = "data/m146_stage2d/training/train_stage2d_summary.json"
+val_report_path = "data/m146_stage2d/eval/m146_val_preflight_report.json"
+test_report_path = "reports/m146-gate-gs2-v2-report.json"
+
+[encode_corpus]
+biosamples = ["HepG2", "K562"]
+assay_titles = ["shRNA RNA-seq", "CRISPR RNA-seq"]
+encode_cohort_id = "encode_rbp_kd"
+encode_platform = "ILLUMINA_SR"
+transport_cell_line = "K562"
+max_genes = 250
+min_transcripts_per_gene = 2
+max_transcripts_per_gene = 8
+min_total_count_per_gene = 20.0
+min_abs_delta_psi_for_panel = 0.05
+max_reads_per_gene = 128
+min_reads_per_gene = 8
+cis_in_dim = 16
+iso_in_dim = 8
+unk_in_dim = 8
+bind_control_anchors = true
+restore_diagonal_identifiability = true
+min_identifiable_test_genes = 200
+max_replicates_per_experiment = 2
+short_read_delta_j_weight = 0.25
+long_read_delta_j_weight = 1.0
+min_corner_prob = 0.01
+nominal_kd_log2fc = -2.0
+test_cell_lines = ["K562"]
+test_rbps = ["TARDBP", "SF3B4", "SRRM4", "FMR1", "SRSF1"]
+val_rbps = [
+    "AQR",
+    "BUD13",
+    "EFTUD2",
+    "HNRNPA1",
+    "HNRNPC",
+    "HNRNPK",
+    "HNRNPM",
+    "HNRNPU",
+    "KHSRP",
+    "MATR3",
+    "NONO",
+    "PRPF8",
+    "PTBP1",
+    "QKI",
+    "RBFOX2",
+    "RBM22",
+    "SF3B1",
+    "SFPQ",
+    "SRSF3",
+    "SRSF7",
+    "TIA1",
+    "TRA2A",
+    "U2AF1",
+    "U2AF2",
+]
+seed = 1337
+
+[retriever]
+tau_gene = 2.0
+tau_kiso = 1.0
+tau_cg = 0.5
+tau_axis_c = 1.0
+cg_power = 2.0
+eps_smooth = 1e-3
+use_basal_scaling = true
+max_abs_delta = 6.0
+seed = 1337
+
+[ppi_rewiring]
+nmd_weight = 0.45
+domain_weight = 0.40
+topology_weight = 0.15
+min_retention = 0.05
+max_retention = 1.0
+reactome_boost = 0.05
+
+[model_v2]
+d_cis = 64
+d_iso = 8
+d_trans = 64
+d_hidden = 64
+rank_h = 16
+rank_j = 8
+rank_iso = 16
+p_drop_kiso = 0.25
+p_drop_cg = 0.25
+p_drop_axis_c = 0.25
+h_max = 6.0
+j_max = 4.0
+iso_max = 6.0
+allow_training_on_eval_only_outputs = false
+
+[training]
+epochs = 30
+batch_size = 64
+learning_rate = 3e-3
+weight_decay = 1e-4
+jsd_weight = 1.0
+kl_weight = 0.25
+delta_j_l2_weight = 1e-2
+delta_j_supervision_weight = 0.1
+max_grad_norm = 5.0
+early_stop_patience = 8
+device = "auto"
+dtype = "float32"
+seed = 1337
+verify_swap_after_train = true
+swap_tol = 1e-12
+train_marginal_ablation = true
+allow_partial_cis_cache = true
+allow_training_on_eval_only_outputs = false
+
+[lora_refine]
+# Optional Colab GPU (H100 -> A100 -> L4) CellGemma E4B bf16 LoRA refinement recipe (--lora-refine).
+gpu_tier_order = ["H100", "A100", "L4"]
+cellgemma_model_id = "google/cellgemma-e4b"
+device = "cuda"
+dtype = "bfloat16"
+lora_rank = 16
+lora_alpha = 32.0
+lora_dropout = 0.05
+lora_target_modules = ["q_proj", "k_proj", "v_proj", "o_proj"]
+gradient_checkpointing = true
+lora_learning_rate = 1e-4
+head_learning_rate = 1e-3
+weight_decay = 1e-4
+warmup_steps = 10
+max_grad_norm = 1.0
+epochs = 4
+contrasts_per_batch = 16
+max_prompt_length = 128
+early_stop_patience = 2
+seed = 1337
+allow_training_on_eval_only_outputs = false
+
+[zo1_operator]
+ridge_lambda = 10.0
+rank_r = 4
+axis_p_shrinkage_tau = 15.0
+axis_c_weight = 1.0
+axis_p_weight = 1.0
+max_abs_delta = 6.0
+use_basal_scaling = true
+seed = 1337
+
+[baselines]
+ridge_alpha = 1.0
+shrinkage_tau = 5.0
+max_abs_delta = 6.0
+seed = 1337
+
+[eval_gs2_v2]
+primary_model_name = "IsoGemmaCisTransV2"
+marginal_model_name = "MarginalOnlyAblation"
+zo1_model_name = "Zo1IsoOperator"
+split_name = "test"
+min_identifiable_genes = 200
+n_bootstrap = 2000
+include_nuisance_at_eval = false
+include_schubert_test = true
+include_transport_eval = true
+schubert_max_genes_per_shard = 64
+schubert_max_reads_per_gene = 128
+schubert_min_reads_per_gene = 8
+apply_capture_calibration = true
+allow_level2_calibration = true
+allow_partial_cis_cache = true
+swap_equivariance_tol = 1e-12
+seed = 1337
+
+[eval_gs2_v2.identifiability]
+kappa_good = 100.0
+kappa_bad = 1000000.0
+unidentifiable_weight = 0.0
+decay_power = 1.0
+
+[[cryptic_exon_loci]]
+locus_id = "unc13a_rs12973192"
+gene_symbol = "UNC13A"
+gene_id = "ENSG00000130477.16"
+perturbation_id = "TARDBP_KD"
+chrom = "chr19"
+pos_1based = 17642430
+ref = "C"
+alt = "G"
+window_start_1based = 17601336
+window_end_1based = 17688365
+expected_direction = "cryptic_activation"
+tissue_ontology = "UBERON:0001870"
+is_d037_confirmation_chrom = false
+notes = "ALS/FTD GWAS risk SNP rs12973192 inside TDP-43-repressed UNC13A cryptic exon (GRCh38, minus strand)."
+
+[[cryptic_exon_loci]]
+locus_id = "stmn2_ce2a_acceptor"
+gene_symbol = "STMN2"
+gene_id = "ENSG00000104435.14"
+perturbation_id = "TARDBP_KD"
+chrom = "chr8"
+pos_1based = 79616821
+ref = "G"
+alt = "T"
+window_start_1based = 79611116
+window_end_1based = 79666158
+expected_direction = "cryptic_activation"
+tissue_ontology = "UBERON:0001870"
+is_d037_confirmation_chrom = true
+notes = "TDP-43-repressed STMN2 cryptic exon 2a acceptor hotspot on D037 confirmation chromosome chr8 (strictly zero-shot eval-only)."
+
+[[cryptic_exon_loci]]
+locus_id = "ccnd1_rs9344_e4_donor"
+gene_symbol = "CCND1"
+gene_id = "ENSG00000110092.4"
+perturbation_id = "SF3B4_KD"
+chrom = "chr11"
+pos_1based = 69648142
+ref = "G"
+alt = "A"
+window_start_1based = 69641155
+window_end_1based = 69654474
+expected_direction = "inclusion_down"
+tissue_ontology = "UBERON:0001255"
+is_d037_confirmation_chrom = false
+notes = "SF3B4-KD CCND1 exon 4 / intron 4 splice-donor locus (rs9344 G870A, cyclin D1a/D1b isoform switch)."
+
+[[cryptic_exon_loci]]
+locus_id = "cpeb4_srrm4_microexon4"
+gene_symbol = "CPEB4"
+gene_id = "ENSG00000113742.14"
+perturbation_id = "SRRM4_KD"
+chrom = "chr5"
+pos_1based = 173943030
+ref = "G"
+alt = "T"
+window_start_1based = 173888348
+window_end_1based = 173961980
+expected_direction = "inclusion_down"
+tissue_ontology = "UBERON:0001894"
+is_d037_confirmation_chrom = false
+notes = "SRRM4-regulated 25-nt neuronal microexon 4 hotspot in CPEB4 (chr5:173943025-173943049, GRCh38)."

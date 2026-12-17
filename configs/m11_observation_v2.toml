@@ -1,0 +1,43 @@
+# Configuration for M11-T2 Platform-Invariant Observation v2 & Regularized EM Validation (D038).
+
+[validation]
+seed = 20261202
+uncalibrated_mae_min = 0.08
+calibrated_mae_max = 0.02
+max_kkt_residual = 1e-10
+expected_excluded_confirmation_genes = 36
+expected_dev_genes = 164
+
+[artifact_filter]
+min_repeat_len_for_rt_switch = 6
+min_polya_a_fraction = 0.75
+polya_window_nt = 20
+min_canonical_junction_support = 2
+
+[capture_calibration]
+n_length_knots = 6
+n_gc_knots = 5
+ridge_lambda = 1e-3
+min_weight = 0.05
+max_weight = 20.0
+n_training_controls = 120
+n_eval_genes = 40
+reads_per_eval_gene = 1500
+
+[regularized_em]
+prior_strength = 0.1
+damping = 0.8
+min_prob = 1e-8
+tol = 1e-11
+max_iter = 10000
+
+[gse245324_dev_panel]
+m9_dir = "data/real/m9"
+m9_fallback_dir = "data/real/m9"
+gse_dir = "data/gse245324"
+gse_fallback_dir = "data/gse245324"
+gene_set_tsv = "reports/m6-gene-set.tsv"
+shortlist_tsv = "reports/m2-shortlist.tsv"
+sample_id = "SRR26381923"
+bam_relpath = "aln/SRR26381923.panel200.bam"
+confirmation_chroms = ["chr8", "chr9", "chr18", "8", "9", "18"]

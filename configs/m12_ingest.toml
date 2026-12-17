@@ -1,0 +1,371 @@
+# Milestone M12 — Stage 1R-B Multi-Platform Real Ingest Configuration (`M12-T1`, `D038`)
+# Encodes all CEO-approved cohorts, verified public accessions, references, and
+# strictly sequential fetch-map-delete streaming rules under a hard >= 60 GiB disk guard.
+
+schema_version = "1.0.0"
+
+[runtime]
+work_dir = "data/m12_ingest/work"
+out_dir = "data/m12_ingest/compact_npz"
+receipts_out = "data/m12_ingest/ingest_receipts.json"
+index_path = "data/m12_ingest/refs/gencode_v44_spikeins.sfi"
+transcript_fasta = "data/m12_ingest/refs/gencode_v44_spikeins.fa.gz"
+min_free_gib = 60.0
+threads = 4
+run_oarfish = true
+delete_raw_after_map = true
+
+[references]
+gencode_release = "GENCODE v44"
+gencode_transcripts_url = "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_44/gencode.v44.transcripts.fa.gz"
+gencode_gtf_url = "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_44/gencode.v44.annotation.gtf.gz"
+sirv_set = "SIRV Set 4"
+sirv_fasta_url = "https://www.lexogen.com/wp-content/uploads/2021/06/SIRV_Set4_Norm_Sequences_20210507.zip"
+sequins_catalog = "Sequins"
+ercc_catalog = "ERCC92"
+spearfish_index_path = "data/m12_ingest/refs/gencode_v44_spikeins.sfi"
+
+# ---------------------------------------------------------------------------
+# CEO-Approved Cohorts (7 Verified Open Cohorts)
+# ---------------------------------------------------------------------------
+
+[[cohorts]]
+cohort_id = "longbench"
+title = "LongBench cross-platform reference cancer cell line benchmark"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["GSE303762", "aws-open-data:longbench"]
+base_url = "https://longbench-data.s3.ap-southeast-2.amazonaws.com/"
+platforms = ["ONT_CDNA", "ONT_DRNA", "PACBIO_KINNEX"]
+cell_lines = ["H1975", "H69"]
+scope_note = "8 count matrices + H1975/H69 3-way raw triplets (ONT cDNA, ONT dRNA, PacBio Kinnex) via anonymous HTTPS"
+
+[[cohorts]]
+cohort_id = "schubert_2026_ineurons"
+title = "Schubert et al. 2026 Fragile X E3 vs isogenic IsoB11 iNeurons"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["E-MTAB-16791", "ERP191112"]
+base_url = "https://www.ebi.ac.uk/ena/browser/view/ERP191112"
+platforms = ["PACBIO_KINNEX", "ONT_CDNA"]
+cell_lines = ["iPSC_iNeuron_E3", "iPSC_iNeuron_IsoB11"]
+scope_note = "All 3 replicates E3 vs IsoB11 across PacBio Kinnex + ONT (zero-shot OOD cross-platform validation)"
+
+[[cohorts]]
+cohort_id = "longcell"
+title = "Longcell Jurkat targeted long-read splicing perturbation benchmark"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["GSE295932", "10.5281/zenodo.15320816", "SRR33369387"]
+base_url = "https://zenodo.org/records/15320816"
+platforms = ["ONT_CDNA"]
+cell_lines = ["Jurkat"]
+scope_note = "GSE295932 + Zenodo 15320816 + SRR33369387 (dbGaP clinical CRCLM phs001818.v4.p1 excluded)"
+
+[[cohorts]]
+cohort_id = "xu_2026_proteogenomic"
+title = "Xu et al. 2026 long-read proteogenomic atlas of human neuronal differentiation"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["10.5281/zenodo.16897791", "PXD069736"]
+base_url = "https://zenodo.org/records/16897791"
+platforms = ["PACBIO_KINNEX"]
+cell_lines = ["iPSC_cortical_neuron"]
+scope_note = "Zenodo 16897791 isoform catalog + PRIDE PXD069736 proteomics metadata for IsoMatch harmonization"
+
+[[cohorts]]
+cohort_id = "crispore_seq"
+title = "CRISPore-seq single-cell long-read RBP CRISPR perturbation screen (MDA-MB-231)"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["PRJNA1369506", "SRR36191939", "SRR36191938", "SRR36191941"]
+base_url = "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1369506"
+platforms = ["ONT_CDNA"]
+cell_lines = ["MDA-MB-231"]
+scope_note = "Real MDA-MB-231 cell line; pooled SRR36191939 + SRR36191938 + solo SRR36191941 with gRNA/HTO barcode demux"
+
+[[cohorts]]
+cohort_id = "nanonasc_seq"
+title = "NanoNASC-seq single-cell full-length nascent RNA-seq"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["PRJNA1103155", "GSE269100", "GSE268768", "10.5281/zenodo.12797949"]
+base_url = "https://zenodo.org/records/12797949"
+platforms = ["ONT_CDNA"]
+cell_lines = ["K562"]
+scope_note = "Upgraded to PUBLIC_VERIFIED with PRJNA1103155, GSE269100, GSE268768, and Zenodo 10.5281/zenodo.12797949"
+
+[[cohorts]]
+cohort_id = "gse245324_local"
+title = "Local GSE245324 neuronal differentiation anchor (M01-M10)"
+access_status = "PUBLIC_VERIFIED"
+accessions = ["GSE245324"]
+base_url = "data/gse245324"
+platforms = ["ONT_CDNA"]
+cell_lines = ["iPSC_neuron_diff"]
+scope_note = "Local M01-M10 regression anchor (Days 0, 3, 5 neuronal differentiation)"
+
+# ---------------------------------------------------------------------------
+# Sequential Fetch-Map-Delete Run Specifications
+# ---------------------------------------------------------------------------
+
+[[runs]]
+run_id = "longbench_h1975_ont_cdna"
+cohort_id = "longbench"
+sample_id = "longbench_h1975_ont_cdna"
+platform = "ONT_CDNA"
+source_url = "https://longbench-data.s3.ap-southeast-2.amazonaws.com/raw/fastq/H1975_bulk_ONT.fastq.gz"
+expected_size_bytes = 28114622617
+spearfish_preset = "ont-cdna"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "longbench_h1975_ont_drna"
+cohort_id = "longbench"
+sample_id = "longbench_h1975_ont_drna"
+platform = "ONT_DRNA"
+source_url = "https://longbench-data.s3.ap-southeast-2.amazonaws.com/raw/fastq/H1975_dRNA_ONT.fastq.gz"
+expected_size_bytes = 12627517349
+spearfish_preset = "ont-drna"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "longbench_h1975_pacbio_kinnex"
+cohort_id = "longbench"
+sample_id = "longbench_h1975_pacbio_kinnex"
+platform = "PACBIO_KINNEX"
+source_url = "https://longbench-data.s3.ap-southeast-2.amazonaws.com/raw/fastq/H1975_bulk_PB.fastq.gz"
+expected_size_bytes = 33485888533
+spearfish_preset = "hifi"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "longbench_h69_ont_cdna"
+cohort_id = "longbench"
+sample_id = "longbench_h69_ont_cdna"
+platform = "ONT_CDNA"
+source_url = "https://longbench-data.s3.ap-southeast-2.amazonaws.com/raw/fastq/H69_bulk_ONT.fastq.gz"
+expected_size_bytes = 24788433304
+spearfish_preset = "ont-cdna"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "longbench_h69_ont_drna"
+cohort_id = "longbench"
+sample_id = "longbench_h69_ont_drna"
+platform = "ONT_DRNA"
+source_url = "https://longbench-data.s3.ap-southeast-2.amazonaws.com/raw/fastq/H69_dRNA_ONT.fastq.gz"
+expected_size_bytes = 11873281615
+spearfish_preset = "ont-drna"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "longbench_h69_pacbio_kinnex"
+cohort_id = "longbench"
+sample_id = "longbench_h69_pacbio_kinnex"
+platform = "PACBIO_KINNEX"
+source_url = "https://longbench-data.s3.ap-southeast-2.amazonaws.com/raw/fastq/H69_bulk_PB.fastq.gz"
+expected_size_bytes = 32185287386
+spearfish_preset = "hifi"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_e3_rep1_kinnex"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_e3_rep1_kinnex"
+platform = "PACBIO_KINNEX"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/020/ERR16896920/ERR16896920.fastq.gz"
+expected_size_bytes = 20788117419
+expected_md5 = "09cd2ae18b3b4fd10dc8a6d75c5a21de"
+spearfish_preset = "hifi"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_e3_rep2_kinnex"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_e3_rep2_kinnex"
+platform = "PACBIO_KINNEX"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/021/ERR16896921/ERR16896921.fastq.gz"
+expected_size_bytes = 22021070535
+expected_md5 = "d8bece4bf333310fce9378e4b71e727d"
+spearfish_preset = "hifi"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_e3_rep3_kinnex"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_e3_rep3_kinnex"
+platform = "PACBIO_KINNEX"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/022/ERR16896922/ERR16896922.fastq.gz"
+expected_size_bytes = 24712222767
+expected_md5 = "a6f0c67f82802b2363238c341e6dbcbc"
+spearfish_preset = "hifi"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_isob11_rep1_kinnex"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_isob11_rep1_kinnex"
+platform = "PACBIO_KINNEX"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/026/ERR16896926/ERR16896926.fastq.gz"
+expected_size_bytes = 20891056698
+expected_md5 = "e6aa3ba22a9dce1a258ee8c3a820ced3"
+spearfish_preset = "hifi"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_isob11_rep2_kinnex"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_isob11_rep2_kinnex"
+platform = "PACBIO_KINNEX"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/027/ERR16896927/ERR16896927.fastq.gz"
+expected_size_bytes = 24800888486
+expected_md5 = "5d8664885f59844de41d0922d53e333b"
+spearfish_preset = "hifi"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_isob11_rep3_kinnex"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_isob11_rep3_kinnex"
+platform = "PACBIO_KINNEX"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/028/ERR16896928/ERR16896928.fastq.gz"
+expected_size_bytes = 23233842388
+expected_md5 = "6a712c8e8ac3e9eaba2ed72bfd80e885"
+spearfish_preset = "hifi"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_e3_rep1_ont"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_e3_rep1_ont"
+platform = "ONT_CDNA"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/017/ERR16896917/ERR16896917.fastq.gz"
+expected_size_bytes = 63656973571
+expected_md5 = "7ca8d8d6d8b7eedcfbe0dabee718b737"
+spearfish_preset = "ont-cdna"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_e3_rep2_ont"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_e3_rep2_ont"
+platform = "ONT_CDNA"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/018/ERR16896918/ERR16896918.fastq.gz"
+expected_size_bytes = 60455438840
+expected_md5 = "09e5a83e00b7e03bfa66b7eb9f8b9205"
+spearfish_preset = "ont-cdna"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_e3_rep3_ont"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_e3_rep3_ont"
+platform = "ONT_CDNA"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/019/ERR16896919/ERR16896919.fastq.gz"
+expected_size_bytes = 57760401458
+expected_md5 = "5201a1561c92fc639fa6533cf9c48fd8"
+spearfish_preset = "ont-cdna"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_isob11_rep1_ont"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_isob11_rep1_ont"
+platform = "ONT_CDNA"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/023/ERR16896923/ERR16896923.fastq.gz"
+expected_size_bytes = 57490946203
+expected_md5 = "15c5aef5bf6766a26819bca6a948190d"
+spearfish_preset = "ont-cdna"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_isob11_rep2_ont"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_isob11_rep2_ont"
+platform = "ONT_CDNA"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/024/ERR16896924/ERR16896924.fastq.gz"
+expected_size_bytes = 47153979882
+expected_md5 = "739200ea749a7484936d8a38227e070e"
+spearfish_preset = "ont-cdna"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "schubert_isob11_rep3_ont"
+cohort_id = "schubert_2026_ineurons"
+sample_id = "schubert_isob11_rep3_ont"
+platform = "ONT_CDNA"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR168/025/ERR16896925/ERR16896925.fastq.gz"
+expected_size_bytes = 42878991050
+expected_md5 = "204b11ba543e1c417aae0dec4d8b0eaa"
+spearfish_preset = "ont-cdna"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "SRR33369387"
+cohort_id = "longcell"
+sample_id = "longcell_jurkat_srr33369387"
+platform = "ONT_CDNA"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR333/087/SRR33369387/SRR33369387_1.fastq.gz"
+expected_size_bytes = 37259465493
+expected_md5 = "968382c3c18d1047923b0e3a6a369070"
+spearfish_preset = "ont-cdna"
+delete_raw_after_map = true
+
+[[runs]]
+run_id = "SRR36191941"
+cohort_id = "crispore_seq"
+sample_id = "crispore_mdamb231_solo_srr36191941"
+platform = "ONT_CDNA"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR361/041/SRR36191941/SRR36191941_1.fastq.gz"
+expected_size_bytes = 96867772906
+expected_md5 = "28a167ebf631d4099452bcf8d36a1d4b"
+spearfish_preset = "ont-cdna"
+delete_raw_after_map = true
+
+[[processed_archives]]
+archive_id = "crispore_grna_srr36191939"
+cohort_id = "crispore_seq"
+kind = "illumina_grna_oligos_demux"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR361/039/SRR36191939/SRR36191939_1.fastq.gz"
+notes = "CRISPore-seq MDA-MB-231 gRNA oligo library (R1 1.62 GB MD5 5f9415d64af2aa795e0e8ff668bd9b04 + R2 2.07 GB MD5 79655b8c6d3328df6d79f0743538648a) for barcode->RBP demux"
+
+[[processed_archives]]
+archive_id = "crispore_hto_srr36191938"
+cohort_id = "crispore_seq"
+kind = "illumina_hto_oligos_demux"
+source_url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR361/038/SRR36191938/SRR36191938_1.fastq.gz"
+notes = "CRISPore-seq MDA-MB-231 HTO hashtag library (R1 370 MB MD5 883de34770ccebbb634a041bd11b54b4 + R2 494 MB MD5 4bc5055900642b6dcf9f6bc2b292ed8c) for singlet demux"
+
+[[processed_archives]]
+archive_id = "gse245324_local_m9_anchor"
+cohort_id = "gse245324_local"
+kind = "local_bam_and_oarfish_quant"
+source_url = "data/real/m9"
+notes = "Local M01-M10 GSE245324 anchor (8 panel200 BAMs + 24 oarfish quant outputs + GFF/raw counts in data/gse245324)"
+
+# ---------------------------------------------------------------------------
+# Processed Archives & Reference Bundles (Non-FASTQ; Not Passed to spearfish map)
+# ---------------------------------------------------------------------------
+
+[[processed_archives]]
+archive_id = "longbench_count_matrices"
+cohort_id = "longbench"
+kind = "count_matrices"
+source_url = "https://longbench-data.s3.ap-southeast-2.amazonaws.com/"
+notes = "8 processed cross-platform LongBench count matrices via anonymous S3 HTTPS"
+
+[[processed_archives]]
+archive_id = "longcell_zenodo_15320816"
+cohort_id = "longcell"
+kind = "zenodo_zip_bundle"
+source_url = "https://zenodo.org/api/records/15320816/files-archive"
+notes = "Processed Longcell Jurkat splicing perturbation tables and metadata (Zenodo 10.5281/zenodo.15320816)"
+
+[[processed_archives]]
+archive_id = "xu2026_zenodo_16897791"
+cohort_id = "xu_2026_proteogenomic"
+kind = "zenodo_zip_bundle"
+source_url = "https://zenodo.org/api/records/16897791/files-archive"
+notes = "Xu et al. 2026 isoform GTF/FASTA catalog and expression tables (Zenodo 10.5281/zenodo.16897791; paired with PRIDE PXD069736)"
+
+[[processed_archives]]
+archive_id = "nanonasc_zenodo_12797949"
+cohort_id = "nanonasc_seq"
+kind = "zenodo_zip_bundle"
+source_url = "https://zenodo.org/api/records/12797949/files-archive"
+notes = "NanoNASC-seq processed nascent RNA-seq bundles (Zenodo 10.5281/zenodo.12797949; PRJNA1103155/GSE269100/GSE268768)"

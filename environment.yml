@@ -1,0 +1,21 @@
+name: read2iso
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - matplotlib
+  - pytorch
+  - pytest
+  - ruff
+  - pandoc
+  - minimap2=2.31
+  - samtools=1.24
+  - gffread=0.12.9
+  - oarfish=0.11.0
+  - pip
+  - pip:
+      - -e .
+      - torchdiffeq==0.2.5

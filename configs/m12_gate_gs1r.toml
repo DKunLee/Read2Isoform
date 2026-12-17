@@ -1,0 +1,45 @@
+# Configuration for Gate G-S1R Calibration, Phase-2 EM, Switch/J Recovery & Identifiability Evaluation (M12-T2, D038).
+
+[gate_gs1r]
+schema_version = "1.0.0"
+output_report = "reports/m12-gate-gs1r-report.json"
+seed = 20261204
+
+[thresholds]
+max_cross_platform_mae = 0.02
+max_em_collapses = 0
+max_monotone_violations = 0
+max_kkt_residual = 1e-10
+min_switch_j_recovery = 0.90
+require_100pct_identifiability_flagging = true
+max_leakage_violations = 0
+
+[capture_calibration]
+n_length_knots = 6
+n_gc_knots = 5
+ridge_lambda = 1e-3
+min_weight = 0.05
+max_weight = 20.0
+
+[regularized_em]
+prior_strength = 0.1
+damping = 0.8
+min_prob = 1e-8
+tol = 1e-11
+max_iter = 10000
+
+[switch_recovery]
+switch_threshold = 0.05
+pair_margin = 0.05
+
+[identifiability]
+kappa_warn_threshold = 100.0
+kappa_unidentifiable_threshold = 1000000.0
+
+[synthetic_smoke]
+n_training_controls = 120
+n_eval_genes = 30
+reads_per_eval_gene = 1500
+n_switch_controls = 24
+n_unidentifiable_controls = 4
+reads_per_switch_gene = 1200
